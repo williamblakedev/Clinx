@@ -339,7 +339,7 @@ The curve on 160 validation scans (2,482 rows, seeds 1000 to 1159, with the tigh
 - [x] Results page and architecture page (in the demo), and a 48-second captioned video
 - [x] Clean the repo, rewrite the README, choose AGPL-3.0 and scan for secrets with gitleaks
 - [x] Publish the repo
-- [ ] Put the demo online and publish the write-up
+- [x] Put the demo online and publish the write-up
 - [ ] Watch two or three people use it cold
 
 **Done when** a stranger can understand it in two minutes, try it without an account and reproduce the free results.

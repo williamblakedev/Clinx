@@ -2,8 +2,10 @@
 
 **Clinx turns lab reports into structured data, shows where every value came from, and says when it might be wrong.**
 
-In the demo, one of 16 lab results is wrong, and the software that read it was 88% sure. Can you find it? Every report is fictional. Watch the
-[45-second video](demo/public/clinx-demo.mp4), or run the demo yourself with [Node 24](https://nodejs.org), no account or API key needed:
+In the demo, one of 16 lab results is wrong, and the software that read it was 88% sure. Can you find it?
+**[Try the demo in your browser](https://williamblake.dev/clinx)** or watch the [45-second video](demo/public/clinx-demo.mp4). Every report is fictional.
+
+To run the demo yourself you need [Node 24](https://nodejs.org), but no account or API key:
 
 ```bash
 cd demo && npm ci && npx vite --open
