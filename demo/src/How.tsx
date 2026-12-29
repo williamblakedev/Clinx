@@ -1,3 +1,4 @@
+import { LIVE_URL } from "./live";
 import { REPO } from "./main";
 
 const STEPS: [string, string, string][] = [
@@ -43,7 +44,9 @@ export function How() {
         <h2 className="heading text-2xl">What it runs on</h2>
         <div className="prose-body max-w-[42rem] space-y-4">
           <p>
-            Python with FastAPI and Celery, PostgreSQL with pgvector, Next.js, Tesseract and the Claude API. This demo is only the review screens and saved results, so nothing you do here is sent anywhere.
+            Python with FastAPI and Celery, PostgreSQL with pgvector, Next.js, Tesseract and the Claude API. {LIVE_URL
+              ? <>The example reports are saved results, so nothing you do with them is sent anywhere. Only <a className="link" href="#/try">your own report</a> is read live.</>
+              : "This demo is only the review screens and saved results, so nothing you do here is sent anywhere."}
           </p>
           <p><a className="link" href={REPO}>Read the code on GitHub</a></p>
         </div>

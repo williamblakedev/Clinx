@@ -8,11 +8,13 @@ import "./index.css";
 import { Report, Reports } from "./Reports";
 import { Results } from "./Results";
 import { Spot } from "./Spot";
+import { LIVE_URL } from "./live";
+import { Try } from "./Try";
 import type { DemoData } from "./store";
 
 export const REPO = "https://github.com/williamblakedev/Clinx";
-const NAV = [["", "Challenge"], ["reports", "Reports"], ["results", "Results"], ["how", "How it works"]];
-const TITLES: Record<string, string> = { reports: "Review a report", results: "Results", how: "How it works" };
+const NAV = [["", "Challenge"], ["reports", "Reports"], ...(LIVE_URL ? [["try", "Try yours"]] : []), ["results", "Results"], ["how", "How it works"]];
+const TITLES: Record<string, string> = { try: "Try your own report", reports: "Review a report", results: "Results", how: "How it works" };
 
 function useRoute(): string[] {
   const read = () => window.location.hash.replace(/^#\/?/, "").split("/");
@@ -35,6 +37,7 @@ function App({ data }: { data: DemoData }) {
   }, [page]);
   let body: ReactNode = <Spot data={data} />;
   if (page === "reports") body = data.documents[id] ? <Report key={id} data={data} id={id} /> : <Reports data={data} />;
+  if (page === "try" && LIVE_URL) body = <Try />;
   if (page === "results") body = <Results />;
   if (page === "how") body = <How />;
   return (
@@ -46,7 +49,7 @@ function App({ data }: { data: DemoData }) {
         </p>
         <nav className="flex flex-wrap gap-x-5 text-[0.9375rem] sm:gap-x-7">
           {NAV.map(([to, label]) => (
-            <a key={to} href={`#/${to}`} aria-current={page === to ? "page" : undefined}
+            <a key={to} href={`#/${to}`} aria-current={(id?.startsWith("live-") ? "try" : page) === to ? "page" : undefined}
               className="py-1.5 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-[0.4em]">
               {label}
             </a>
@@ -57,7 +60,7 @@ function App({ data }: { data: DemoData }) {
       <main className="mx-auto max-w-[1360px] px-4 pb-20 pt-5 sm:px-8 sm:pt-16">{body}</main>
       <footer className="mx-auto max-w-[1360px] px-4 pb-8 text-sm text-ink-3 sm:px-8">
         <p className="border-t border-rule pt-8">
-          Every patient and report here is fictional. Clinx is a demonstration, not a medical device, so don&rsquo;t use it for care. The{" "}
+          {LIVE_URL ? "Every patient and report in the examples is fictional." : "Every patient and report here is fictional."} Clinx is a demonstration, not a medical device, so don&rsquo;t use it for care. The{" "}
           <a className="link" href={REPO}>source code</a> is open under the AGPL-3.0.
         </p>
         <p className="mt-3 max-w-[60rem] text-xs">{data.code_set.notice}</p>

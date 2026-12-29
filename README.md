@@ -102,6 +102,7 @@ uv run --no-project --python 3.11 --with-requirements requirements.txt python -m
 | `backend/` | API, processing pipeline, tests and benchmarks |
 | `frontend/` | Review screens |
 | `demo/` | The public demo: the same review screens over saved data |
+| `backend/app/live/` | Optional service that lets demo visitors [read their own report](docs/OPERATIONS.md#public-upload-service) |
 | `mcp_server/` | Tools for AI assistants |
 | `training/` | Optional fine-tuning scripts, not used in the results above |
 

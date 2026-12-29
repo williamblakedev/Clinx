@@ -39,7 +39,7 @@ export function Reports({ data }: { data: DemoData }) {
 }
 
 export function Report({ data, id }: { data: DemoData; id: string }) {
-  const about = data.reports.find((r) => r.id === id)!;
+  const live = id.startsWith("live-");
   const note = data.hidden_note;
   const [page, setPage] = useState(1);
   const [field, setField] = useState<FieldOut | null>(null);
@@ -51,6 +51,9 @@ export function Report({ data, id }: { data: DemoData; id: string }) {
   }, []);
   const { data: doc } = useQuery({ queryKey: ["document", id], queryFn: () => getDocument(id) });
   if (!doc) return <p className="text-sm text-ink-2">Loading report…</p>;
+  const about = live
+    ? { title: "Your report", reader: `Read live by ${doc.run?.answered_by.join(" and ") || doc.model_version}${doc.run?.llm_latency_ms ? ` in ${(doc.run.llm_latency_ms / 1000).toFixed(0)} seconds` : ""}${doc.run?.cost_usd ? `, for US$${doc.run.cost_usd.toFixed(3)}` : ""}. Clinx kept no copy, so it's gone when you reload.` }
+    : data.reports.find((r) => r.id === id)!;
   // Beside the title on a computer. On a phone it follows the values, so they show under the page.
   const story = id === "hidden" && (
     <p className="prose-body max-w-[46rem]">
@@ -62,7 +65,7 @@ export function Report({ data, id }: { data: DemoData; id: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <a href="#/reports" className="link text-sm">All reports</a>
+        <a href={live ? "#/try" : "#/reports"} className="link text-sm">{live ? "Try another" : "All reports"}</a>
         <h1 className="heading mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-3xl">{about.title}<StatusBadge status={doc.status} /></h1>
         <p className="mt-2 hidden text-sm text-ink-2 lg:block">{about.reader}</p>
       </div>
@@ -76,7 +79,9 @@ export function Report({ data, id }: { data: DemoData; id: string }) {
           <p className="text-sm text-ink-2 lg:hidden">{about.reader}</p>
           {story && <div className="lg:hidden">{story}</div>}
           <p className="text-sm text-ink-3">
-            In this demo, no AI model has suggested codes, and code search only covers the codes already listed. The app searches the full LOINC table.
+            {live
+              ? "Lab codes are left out here. The app suggests one for each result from the full LOINC table."
+              : "In this demo, no AI model has suggested codes, and code search only covers the codes already listed. The app searches the full LOINC table."}
           </p>
           <section>
             <h2 className="heading mb-4 text-lg">Record of changes</h2>

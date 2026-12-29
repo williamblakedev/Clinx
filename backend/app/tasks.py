@@ -22,8 +22,9 @@ from .pipeline import extract as extract_mod
 from .pipeline import llm as llm_mod
 from .pipeline.classify import classify_document
 from .pipeline.fewshot import build_few_shot_block
-from .pipeline.flatten import FlatField, flatten
+from .pipeline.flatten import flatten
 from .pipeline.providers.router import AttemptInfo, ModelRouter, resolve_chain
+from .pipeline.results import run_totals, source_boxes
 from .pipeline.review import scan_check
 from .storage import get_object_bytes
 
@@ -41,29 +42,6 @@ def _compute_idempotency_key(doc: Document, content_hash: str, model_label: str)
         ]
     )
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:64]
-
-
-def _source_boxes(result: extract_mod.ExtractionResult, f: FlatField) -> list[dict]:
-    """The value's own place on the page, then the quote around it."""
-    quote = result.boxes(f.char_start, f.char_end) if f.char_start is not None and f.char_end is not None else []
-    value = result.boxes(*f.value_span) if f.value_span else []
-    return [{**b, "kind": "value"} for b in value] + [{**b, "kind": "quote"} for b in quote[:12]]
-
-
-def _run_totals(attempts: list[dict]) -> dict:
-    """Tokens, cost and latency across every call, failed ones included. None when any answered call is unknown."""
-
-    def total(key: str):
-        values = [a[key] for a in attempts if a["outcome"] == "success"]
-        return None if not values or None in values else sum(values)
-
-    cost = total("cost_usd")
-    return {
-        "input_tokens": total("input_tokens"),
-        "output_tokens": total("output_tokens"),
-        "cost_usd": None if cost is None else round(cost, 6),
-        "llm_latency_ms": round(sum(a["latency_ms"] for a in attempts), 1) if attempts else None,
-    }
 
 
 def _run_pipeline(document_id: str, *, reprocess: bool = False) -> dict:
@@ -201,7 +179,7 @@ def _run_pipeline(document_id: str, *, reprocess: bool = False) -> dict:
             structured_json=record.model_dump(),
             warnings=warnings,
             llm_calls=list(attempts),  # a copy, so adding the coding calls below is seen as a change
-            **_run_totals(attempts),
+            **run_totals(attempts),
         )
         db.add(extraction)
         db.flush()
@@ -225,7 +203,7 @@ def _run_pipeline(document_id: str, *, reprocess: bool = False) -> dict:
                     review_required=f.review_required,
                     correction_required=f.correction_required,
                     issues=f.issues,
-                    boxes=_source_boxes(extraction_result, f),
+                    boxes=source_boxes(extraction_result, f),
                     decision=f.decision,
                 )
             )
@@ -239,7 +217,7 @@ def _run_pipeline(document_id: str, *, reprocess: bool = False) -> dict:
         rows = coding.lab_rows(fields, full_text)
         coded = coding.code_rows(db, extraction, rows, coder and coder.extract, coder.model_label if coder else str)
         extraction.llm_calls = list(attempts)
-        for name, total in _run_totals(attempts).items():
+        for name, total in run_totals(attempts).items():
             setattr(extraction, name, total)
 
         elapsed_ms = (time.perf_counter() - started) * 1000
@@ -264,7 +242,7 @@ def _run_pipeline(document_id: str, *, reprocess: bool = False) -> dict:
                 "chunk_count": chunk_count,
                 "provider_attempts": attempts,
                 "warnings": warnings,
-                **_run_totals(attempts),
+                **run_totals(attempts),
             },
         )
         if org_id:
@@ -310,7 +288,7 @@ def _run_pipeline(document_id: str, *, reprocess: bool = False) -> dict:
                 action_type="process",
                 organization_id=doc.organization_id,
                 document_id=doc.id,
-                payload={"error": str(exc), "provider_attempts": attempts, **_run_totals(attempts)},
+                payload={"error": str(exc), "provider_attempts": attempts, **run_totals(attempts)},
             )
             db.commit()
         # Re-raise so Celery's retry queue can take over (autoretry configured below).

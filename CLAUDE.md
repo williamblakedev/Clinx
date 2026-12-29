@@ -4,6 +4,8 @@ Clinx ingests clinical PDFs, extracts demographics, vitals and labs with an LLM 
 
 `demo/` is the public demo: the app's own review components over saved data, with no server. `mcp_server/` lets an AI assistant suggest lab codes.
 
+`backend/app/live/` is the public "try your own report" service: no database, sign-in or lab codes, and nothing kept.
+
 ## Checks
 
 - `./scripts/check.sh` runs every offline check (no Docker or API key). CI runs the same ones.
@@ -53,6 +55,8 @@ Clinx ingests clinical PDFs, extracts demographics, vitals and labs with an LLM 
   seeds in `scripts/review_study.py`, because that would show participants the answers.
 - **Look:** `frontend/theme.cjs` holds the colours, type and shared classes for the app and the demo. Amber (`signal`) only means "a person
   should look here", so links and buttons are never amber. The report stays black on white. Chart lines have their own colours.
+- **Public uploads** (`app/live`): files from strangers are opened only in `reader.py`'s separate process, which has no API key. Never log an exception's
+  message or anything from a report. Every model call goes through `MeteredRouter`. `requirements-live.txt` must match `requirements.txt`.
 - **LOINC files** never go in Git (the few codes in `demo/public/data` carry the notice), and any screen or export guide that shows LOINC content keeps the notice in `codeset.py`.
 - **Few-shot examples** come only from validated documents in the same organization.
 - **Ollama** isn't in `registry.py`, so `resolve_chain` skips it even though `training/` packages a model for it.

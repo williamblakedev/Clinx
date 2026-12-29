@@ -40,7 +40,7 @@ def call_anthropic(
 
     model = model or settings.anthropic_model
     # ModelRouter retries. If the SDK did too, attempts that may be billed would go unrecorded.
-    client = Anthropic(api_key=settings.anthropic_api_key.strip(), max_retries=0)
+    client = Anthropic(api_key=settings.anthropic_api_key.strip(), max_retries=0, timeout=settings.llm_timeout_seconds)
     params: dict = dict(model=model, system=system, messages=[{"role": "user", "content": user_content}])
     if model.startswith(_EFFORT_MODELS):
         params["max_tokens"] = 16000  # thinking tokens count toward this on models that think by default

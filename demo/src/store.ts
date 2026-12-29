@@ -80,6 +80,7 @@ export function createStore(data: DemoData) {
   };
   /** A new row, or a new name or unit, needs a new decision. Returns the approved code this undid. */
   const codeAgain = (doc: DocumentDetail, row: string) => {
+    if (!data.choices[doc.id]) return null;
     const at = doc.codes.findIndex((c) => c.row_path === row);
     const undone = at >= 0 && doc.codes[at].status === "approved" ? doc.codes[at].code : null;
     const name = current(doc, row, "test_name").trim(), unit = current(doc, row, "unit").trim();
@@ -97,6 +98,19 @@ export function createStore(data: DemoData) {
   };
 
   return {
+    /** A report that was read live. It has no lab codes: this page has no code table to choose from. */
+    add(doc: DocumentDetail, read: { characters: number; chunks: number }) {
+      data.documents[doc.id] = doc;
+      documents[doc.id] = structuredClone(doc);
+      const model = doc.model_version ?? "model";
+      const events: [string, string, Record<string, unknown>][] = [
+        ["text.extracted", "system", { page_count: doc.page_count, method: doc.extraction_method, chars: read.characters }],
+        ["extraction.completed", model, { model, field_count: doc.fields.length, chunk_count: read.chunks,
+          review_required_fields: doc.fields.filter((f) => f.review_required).length }],
+      ];
+      audit[doc.id] = events.map(([event_type, actor, payload], n) => (
+        { id: `${doc.id}-${n}`, document_id: doc.id, event_type, actor, payload, created_at: doc.created_at }));
+    },
     document: (id: string) => structuredClone(find(id)),
     audit: (id: string) => structuredClone(audit[id] ?? []),
 

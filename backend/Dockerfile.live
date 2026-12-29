@@ -1,0 +1,11 @@
+# The public upload service (app/live): no database, storage or sign-in. Build it from backend/.
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 clinx
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 LLM_TIMEOUT_SECONDS=240
+WORKDIR /srv
+COPY requirements-live.txt .
+RUN pip install -r requirements-live.txt
+COPY app ./app
+USER clinx
+CMD ["sh", "-c", "exec uvicorn app.live.main:app --host 0.0.0.0 --port ${PORT:-8080} --no-access-log"]

@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     llm_fallback_providers: str = "openai"
     # Bounded retries per provider before advancing to the next in the chain.
     llm_provider_max_retries: int = 2
+    llm_timeout_seconds: float = 600
 
     # --- Auth / multi-tenancy ---
     jwt_secret: str = "change-me-please-set-a-long-random-secret"

@@ -159,6 +159,31 @@ http://loinc.org/license. LOINC® is a registered United States trademark of Reg
 - `GET /metrics/accuracy`, `GET /metrics/reviewer-efficiency`, `GET /metrics/extraction-quality`
 - `GET /metrics/prometheus` (when `ENABLE_PROMETHEUS=true`)
 
+## Public upload service
+
+`backend/app/live/` reads one report for a visitor of the demo and keeps nothing. It is separate from the app: it has no database, sign-in or lab codes.
+
+```bash
+cd backend && docker build -f Dockerfile.live -t clinx-live .
+docker run -p 8080:8080 -e LLM_STUB=true -e LIVE_ORIGINS=http://localhost:4173 clinx-live
+cd ../demo && VITE_LIVE_URL=http://localhost:8080 npm run build   # without VITE_LIVE_URL the page isn't offered
+```
+
+| Setting | Default | |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | | From a workspace used for nothing else, with its own monthly limit |
+| `LIVE_ORIGINS` | `https://williamblake.dev` | Sites that may call it, separated by commas |
+| `LIVE_DAILY_USD`, `LIVE_MONTHLY_USD` | 1, 10 | It closes before a call that could pass either |
+| `LIVE_READS_A_DAY`, `LIVE_TRIES_A_DAY` | 3, 12 | For each visitor. Refused files count as tries |
+| `LIVE_BUDGET_FILE` | | Where the amount spent is kept |
+| `LIVE_PROXIES` | 1 | How many proxies add to `X-Forwarded-For`. If it's wrong, visitors can dodge their limit or share one |
+
+- Run **one copy at most**, with 4 GB of memory, a request timeout of 10 minutes and about 20 requests at once. A second copy would double every limit.
+- Set `LIVE_BUDGET_FILE` to a path on storage that outlives the container. Without it, every restart resets the budget, and hosts that stop idle
+  containers restart often. The file holds dollar totals only. Visitor counts always reset. The workspace's own monthly limit is the one that always holds.
+- If Anthropic says the account has no credit, has reached its limit or has a bad key, it closes for 10 minutes and the page says so.
+- Give the container no other access: no cloud permissions, no private network.
+
 ## Schema migrations
 
 Lightweight, explicit versioning (no Alembic): a `schema_version` table plus
