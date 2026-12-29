@@ -18,80 +18,60 @@ export default function QueuePage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Review Queue
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Documents awaiting review or currently in review.
-          </p>
-        </div>
-        <label className="flex items-center gap-2 text-sm text-slate-600">
-          <input
-            type="checkbox"
-            checked={mine}
-            onChange={(e) => setMine(e.target.checked)}
-          />
-          Assigned to me
+    <div>
+      <h1 className="display text-[clamp(2.2rem,1.4rem+3vw,4rem)]">Review queue</h1>
+      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+        <p className="prose-body">Documents that are waiting for a reviewer, or being reviewed now.</p>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="accent-ink" checked={mine} onChange={(e) => setMine(e.target.checked)} />
+          Only mine
         </label>
       </div>
 
-      {isLoading && <p className="text-sm text-slate-500">Loading queue…</p>}
-      {isError && (
-        <p className="text-sm text-rose-600">{(error as Error).message}</p>
-      )}
-      {data && data.length === 0 && (
-        <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">
-          Queue is empty.
-        </p>
-      )}
-      {data && data.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+      <div className="mt-10">
+        {isLoading && <p className="text-sm text-ink-2">Loading queue…</p>}
+        {isError && (
+          <p role="alert" className="text-sm text-stop">
+            {(error as Error).message}
+          </p>
+        )}
+        {data && data.length === 0 && (
+          <p className="border-t border-rule pt-6 text-ink-2">Nothing is waiting for review.</p>
+        )}
+        {data && data.length > 0 && (
+          <table className="rows">
+            <thead>
               <tr>
-                <th className="px-4 py-3">Document</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Assigned</th>
-                <th className="px-4 py-3">Locked</th>
-                <th className="px-4 py-3" />
+                <th>Document</th>
+                <th>Status</th>
+                <th className="hidden sm:table-cell">Assigned to</th>
+                <th>
+                  <span className="sr-only">Action</span>
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {data.map((doc) => (
-                <tr key={doc.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-medium text-slate-800">
-                    {doc.filename}
-                  </td>
-                  <td className="px-4 py-3">
+                <tr key={doc.id}>
+                  <td className="break-all font-medium">{doc.filename}</td>
+                  <td>
                     <StatusBadge status={doc.status} />
                   </td>
-                  <td className="px-4 py-3 text-slate-500">
-                    {doc.assigned_to
-                      ? doc.assigned_to === user?.id
-                        ? "You"
-                        : doc.assigned_to.slice(0, 8)
-                      : "—"}
+                  <td className="hidden text-ink-2 sm:table-cell">
+                    {doc.assigned_to ? (doc.assigned_to === user?.id ? "You" : doc.assigned_to.slice(0, 8)) : "Nobody"}
+                    {doc.locked_by && ", locked"}
                   </td>
-                  <td className="px-4 py-3 text-slate-500">
-                    {doc.locked_by ? "🔒" : "—"}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <Link
-                      href={`/documents/${doc.id}`}
-                      className="font-medium text-brand-600 hover:text-brand-700"
-                    >
-                      Open →
+                  <td className="text-right">
+                    <Link href={`/documents/${doc.id}`} className="link">
+                      Open<span className="sr-only"> {doc.filename}</span>
                     </Link>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

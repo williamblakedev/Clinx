@@ -45,112 +45,48 @@ export default function AdminUsersPage() {
 
   if (!hasRole("admin")) {
     return (
-      <p className="text-sm text-rose-600">
-        Admin access required to manage users.
+      <p className="text-sm text-stop">
+        Only admins can manage users.
       </p>
     );
   }
 
   return (
-    <div className="space-y-8">
-      <section>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          User Management
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Create users and manage roles within your organization.
-        </p>
-      </section>
+    <div>
+      <h1 className="display text-[clamp(2.2rem,1.4rem+3vw,4rem)]">Users</h1>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-semibold text-slate-700">Add user</h2>
-        <form
-          className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            create.mutate();
-          }}
-        >
-          <input
-            placeholder="Email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="rounded-md border border-slate-200 px-3 py-2 text-sm sm:col-span-2"
-          />
-          <input
-            placeholder="Full name"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="rounded-md border border-slate-200 px-3 py-2 text-sm"
-          />
-          <input
-            placeholder="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="rounded-md border border-slate-200 px-3 py-2 text-sm"
-          />
-          <select
-            value={role}
-            onChange={(e) => setRole(e.target.value as Role)}
-            className="rounded-md border border-slate-200 px-3 py-2 text-sm"
-          >
-            {ROLES.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            disabled={create.isPending}
-            className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-50 sm:col-span-5"
-          >
-            {create.isPending ? "Creating…" : "Create user"}
-          </button>
-        </form>
-        {formError && <p className="mt-2 text-sm text-rose-600">{formError}</p>}
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Users
-        </h2>
-        {isLoading && <p className="text-sm text-slate-500">Loading…</p>}
+      <div className="mt-10">
+        {isLoading && <p className="text-sm text-ink-2">Loading…</p>}
         {isError && (
-          <p className="text-sm text-rose-600">{(error as Error).message}</p>
+          <p role="alert" className="text-sm text-stop">
+            {(error as Error).message}
+          </p>
         )}
         {data && (
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <table className="min-w-full divide-y divide-slate-200 text-sm">
-              <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <div className="relative overflow-x-auto">
+            <table className="rows">
+              <thead>
                 <tr>
-                  <th className="px-4 py-3">Email</th>
-                  <th className="px-4 py-3">Name</th>
-                  <th className="px-4 py-3">Role</th>
-                  <th className="px-4 py-3">Active</th>
+                  <th>Email</th>
+                  <th className="hidden sm:table-cell">Name</th>
+                  <th>Role</th>
+                  <th>Access</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody>
                 {data.map((u) => (
                   <tr key={u.id}>
-                    <td className="px-4 py-3 font-medium text-slate-800">
+                    <td className="break-all font-medium">
                       {u.email}
+                      {u.full_name && <span className="block break-normal font-normal text-ink-2 sm:hidden">{u.full_name}</span>}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{u.full_name || "—"}</td>
-                    <td className="px-4 py-3">
+                    <td className="hidden text-ink-2 sm:table-cell">{u.full_name || "–"}</td>
+                    <td>
                       <select
+                        aria-label={`Role for ${u.email}`}
                         value={u.role}
-                        onChange={(e) =>
-                          update.mutate({
-                            id: u.id,
-                            body: { role: e.target.value as Role },
-                          })
-                        }
-                        className="rounded-md border border-slate-200 px-2 py-1 text-sm"
+                        onChange={(e) => update.mutate({ id: u.id, body: { role: e.target.value as Role } })}
+                        className="input w-auto py-1"
                       >
                         {ROLES.map((r) => (
                           <option key={r} value={r}>
@@ -159,22 +95,15 @@ export default function AdminUsersPage() {
                         ))}
                       </select>
                     </td>
-                    <td className="px-4 py-3">
+                    <td>
+                      <span className={u.is_active ? "text-ok" : "text-ink-3"}>{u.is_active ? "Active" : "Off"}</span>
                       <button
                         type="button"
-                        onClick={() =>
-                          update.mutate({
-                            id: u.id,
-                            body: { is_active: !u.is_active },
-                          })
-                        }
-                        className={`rounded px-2 py-1 text-xs font-medium ${
-                          u.is_active
-                            ? "bg-emerald-100 text-emerald-700"
-                            : "bg-slate-100 text-slate-500"
-                        }`}
+                        onClick={() => update.mutate({ id: u.id, body: { is_active: !u.is_active } })}
+                        className="link block whitespace-nowrap text-sm sm:ml-3 sm:inline"
                       >
-                        {u.is_active ? "Active" : "Inactive"}
+                        {u.is_active ? "Turn off" : "Turn on"}
+                        <span className="sr-only"> access for {u.email}</span>
                       </button>
                     </td>
                   </tr>
@@ -183,6 +112,50 @@ export default function AdminUsersPage() {
             </table>
           </div>
         )}
+      </div>
+
+      <section className="mt-16 max-w-xl">
+        <h2 className="heading text-2xl">Add a user</h2>
+        <form
+          className="mt-5 grid gap-5 sm:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            create.mutate();
+          }}
+        >
+          <label className="text-sm font-medium">
+            Email
+            <input type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} required className="input mt-1.5" />
+          </label>
+          <label className="text-sm font-medium">
+            Full name
+            <input autoComplete="off" value={fullName} onChange={(e) => setFullName(e.target.value)} className="input mt-1.5" />
+          </label>
+          <label className="text-sm font-medium">
+            Password
+            <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required className="input mt-1.5" />
+          </label>
+          <label className="text-sm font-medium">
+            Role
+            <select value={role} onChange={(e) => setRole(e.target.value as Role)} className="input mt-1.5">
+              {ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="sm:col-span-2">
+            <button type="submit" disabled={create.isPending} className="btn">
+              {create.isPending ? "Creating…" : "Create user"}
+            </button>
+            {formError && (
+              <p role="alert" className="mt-3 text-sm text-stop">
+                {formError}
+              </p>
+            )}
+          </div>
+        </form>
       </section>
     </div>
   );

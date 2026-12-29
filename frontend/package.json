@@ -9,6 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
     "@tanstack/react-query": "^5.62.7",
     "next": "14.2.35",
     "react": "^18.3.1",

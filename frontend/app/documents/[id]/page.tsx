@@ -44,11 +44,11 @@ export default function DocumentReviewPage() {
   });
 
   if (isLoading) {
-    return <p className="text-sm text-slate-500">Loading document…</p>;
+    return <p className="text-sm text-ink-2">Loading document…</p>;
   }
   if (isError || !doc) {
     return (
-      <p className="text-sm text-rose-600">
+      <p className="text-sm text-stop">
         Could not load document: {(error as Error)?.message}
       </p>
     );
@@ -56,51 +56,36 @@ export default function DocumentReviewPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <Link
-            href="/"
-            className="text-sm text-slate-500 hover:text-slate-700"
-          >
-            ← All documents
+      <div>
+        <div className="flex min-h-9 items-center justify-between gap-4">
+          <Link href="/" className="link text-sm">
+            All documents
           </Link>
-          <h1 className="mt-1 flex flex-wrap items-center gap-3 text-xl font-semibold text-slate-900">
-            {doc.filename}
-            <StatusBadge status={doc.status} />
-          </h1>
-          {doc.model_version && (
-            <p className="mt-1 text-xs text-slate-500">
-              {doc.model_version} · prompt {doc.prompt_version} ·{" "}
-              {doc.document_type}
-              {doc.run && doc.run.llm_calls > 0 && (
-                <>
-                  {" "}· {((doc.run.llm_latency_ms ?? 0) / 1000).toFixed(1)}s ·{" "}
-                  {doc.run.cost_usd != null ? `$${doc.run.cost_usd.toFixed(4)}` : "cost unknown"}
-                </>
-              )}
-            </p>
+          {!isProcessing(doc.status) && (
+            <button
+              type="button"
+              onClick={() => reprocess.mutate()}
+              disabled={reprocess.isPending}
+              className="btn-quiet"
+            >
+              {reprocess.isPending ? "Reprocessing…" : "Reprocess"}
+            </button>
           )}
         </div>
-        {!isProcessing(doc.status) && (
-          <button
-            type="button"
-            onClick={() => reprocess.mutate()}
-            disabled={reprocess.isPending}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-          >
-            {reprocess.isPending ? "Reprocessing…" : "Reprocess"}
-          </button>
-        )}
+        <h1 className="heading mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 break-all text-2xl sm:text-3xl">
+          {doc.filename}
+          <StatusBadge status={doc.status} />
+        </h1>
       </div>
 
       {isProcessing(doc.status) ? (
-        <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center text-sm text-slate-500">
+        <div className="border-t border-rule pt-8 text-ink-2">
           <StatusBadge status={doc.status} />
-          <p className="mt-3">Pipeline running… this page updates automatically.</p>
+          <p className="mt-3">Reading the document. This page updates by itself.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="space-y-2 lg:sticky lg:top-6 lg:h-[calc(100vh-7rem)]">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-3 lg:grid-cols-2">
+          <div className="sticky top-0 z-10 -mx-4 bg-bg px-4 py-2 sm:mx-0 sm:px-0 lg:top-4 lg:h-[calc(100vh-2rem)] lg:py-0">
             <PageView
               documentId={doc.id}
               pageCount={doc.page_count}
@@ -111,8 +96,11 @@ export default function DocumentReviewPage() {
             />
           </div>
 
-          <div className="space-y-8">
-            <WorkflowPanel doc={doc} />
+          <div className="flex min-w-0 flex-col gap-8">
+            {/* On a phone the values come first, so they show under the page. */}
+            <div className="max-lg:order-1">
+              <WorkflowPanel doc={doc} />
+            </div>
 
             <ReviewForm
               doc={doc}
@@ -120,13 +108,23 @@ export default function DocumentReviewPage() {
               shownId={shownId}
             />
 
-            <section>
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
-                Audit Trail
+            <section className="max-lg:order-2">
+              <h2 className="heading mb-4 text-lg">
+                Record of changes
               </h2>
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
-                <AuditTrail documentId={doc.id} />
-              </div>
+              {doc.model_version && (
+                <p className="mb-4 text-sm text-ink-2">
+                  Read by {doc.model_version.split(":").pop()} with prompt {doc.prompt_version}, as a{" "}
+                  {(doc.document_type ?? "unknown document").replace(/_/g, " ")} ({doc.extraction_method}).
+                  {doc.run && doc.run.llm_calls > 0 && (
+                    <>
+                      {" "}It took {((doc.run.llm_latency_ms ?? 0) / 1000).toFixed(1)} seconds and{" "}
+                      {doc.run.cost_usd != null ? `cost $${doc.run.cost_usd.toFixed(4)}` : "the cost is unknown"}.
+                    </>
+                  )}
+                </p>
+              )}
+              <AuditTrail documentId={doc.id} />
             </section>
           </div>
         </div>

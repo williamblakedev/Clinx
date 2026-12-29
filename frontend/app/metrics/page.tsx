@@ -8,53 +8,52 @@ function pct(n: number): string {
   return `${(n * 100).toFixed(1)}%`;
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Figures({ items }: { items: [string, string][] }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-        {label}
-      </p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
-    </div>
+    <dl className="mt-5 flex flex-wrap gap-x-14 gap-y-6">
+      {items.map(([label, value]) => (
+        <div key={label} className="flex flex-col-reverse">
+          <dt className="mt-1 text-sm text-ink-2">{label}</dt>
+          <dd className="heading text-4xl tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 function AccuracyTable({ buckets }: { buckets: AccuracyBucket[] }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <>
+    <p className="mt-8 text-sm text-ink-3 sm:hidden">Scroll the table sideways for more columns.</p>
+    <div role="region" aria-label="Accuracy by document type" tabIndex={0} className="relative mt-3 overflow-x-auto sm:mt-8">
+      <table className="rows min-w-[40rem]">
+        <thead>
           <tr>
-            <th className="px-4 py-3">Document Type</th>
-            <th className="px-4 py-3">Fields</th>
-            <th className="px-4 py-3">Exact Match</th>
-            <th className="px-4 py-3">Missing</th>
-            <th className="px-4 py-3">Incorrect</th>
-            <th className="px-4 py-3">Severity (n/min/maj)</th>
+            <th>Document type</th>
+            <th>Values</th>
+            <th>Right</th>
+            <th>Missing</th>
+            <th>Wrong</th>
+            <th>Minor errors</th>
+            <th>Major errors</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody>
           {buckets.map((b) => (
             <tr key={b.document_type}>
-              <td className="px-4 py-3 font-medium text-slate-800">
-                {b.document_type}
-              </td>
-              <td className="px-4 py-3 text-slate-600">{b.total_fields}</td>
-              <td className="px-4 py-3 text-emerald-700">
-                {pct(b.exact_match_accuracy)}
-              </td>
-              <td className="px-4 py-3 text-amber-700">{pct(b.missing_rate)}</td>
-              <td className="px-4 py-3 text-rose-700">
-                {pct(b.incorrect_rate)}
-              </td>
-              <td className="px-4 py-3 text-slate-600">
-                {b.severity.none} / {b.severity.minor} / {b.severity.major}
-              </td>
+              <td className="font-medium">{(b.document_type ?? "unknown").replace(/_/g, " ")}</td>
+              <td>{b.total_fields}</td>
+              <td>{pct(b.exact_match_accuracy)}</td>
+              <td>{pct(b.missing_rate)}</td>
+              <td>{pct(b.incorrect_rate)}</td>
+              <td>{b.severity.minor}</td>
+              <td>{b.severity.major}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -66,95 +65,68 @@ export default function MetricsPage() {
   });
 
   return (
-    <div className="space-y-8">
-      <section>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Accuracy & ROI Metrics
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Field-level accuracy and reviewer efficiency across reviewed documents.
-        </p>
-      </section>
+    <div>
+      <h1 className="display text-[clamp(2.2rem,1.4rem+3vw,4rem)]">Metrics</h1>
+      <p className="prose-body mt-5 max-w-[38rem]">How often the extracted values were right, going by what reviewers changed, and how long reviews took.</p>
 
-      {accuracy.data && (
-        <section className="space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Field Accuracy ({accuracy.data.documents_considered} documents)
+      {accuracy.data?.documents_considered === 0 && (
+        <p className="mt-14 border-t border-rule pt-6 text-ink-2">No reviewed documents yet, so there is no accuracy to show.</p>
+      )}
+
+      {accuracy.data && accuracy.data.documents_considered > 0 && (
+        <section className="mt-14">
+          <h2 className="heading text-2xl">
+            Accuracy over {accuracy.data.documents_considered} reviewed {accuracy.data.documents_considered === 1 ? "document" : "documents"}
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat
-              label="Exact Match"
-              value={pct(accuracy.data.overall.exact_match_accuracy)}
-            />
-            <Stat
-              label="Missing Rate"
-              value={pct(accuracy.data.overall.missing_rate)}
-            />
-            <Stat
-              label="Incorrect Rate"
-              value={pct(accuracy.data.overall.incorrect_rate)}
-            />
-            <Stat
-              label="Total Fields"
-              value={`${accuracy.data.overall.total_fields}`}
-            />
-          </div>
-          {accuracy.data.by_document_type.length > 0 && (
-            <AccuracyTable buckets={accuracy.data.by_document_type} />
-          )}
+          <Figures
+            items={[
+              ["values right", pct(accuracy.data.overall.exact_match_accuracy)],
+              ["missing", pct(accuracy.data.overall.missing_rate)],
+              ["wrong", pct(accuracy.data.overall.incorrect_rate)],
+              ["values in all", accuracy.data.overall.total_fields.toLocaleString()],
+            ]}
+          />
+          {accuracy.data.by_document_type.length > 0 && <AccuracyTable buckets={accuracy.data.by_document_type} />}
         </section>
       )}
 
       {efficiency.data && (
-        <section className="space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Reviewer Efficiency
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <Stat
-              label="Docs Validated"
-              value={`${efficiency.data.documents_validated}`}
-            />
-            <Stat
-              label="Avg Review Time"
-              value={`${(efficiency.data.avg_review_seconds / 60).toFixed(1)} min`}
-            />
-            <Stat
-              label="Avg Processing"
-              value={`${(efficiency.data.avg_processing_ms / 1000).toFixed(1)} s`}
-            />
-          </div>
+        <section className="mt-16">
+          <h2 className="heading text-2xl">Review time</h2>
+          <Figures
+            items={[
+              ["documents validated", `${efficiency.data.documents_validated}`],
+              ["average review", `${(efficiency.data.avg_review_seconds / 60).toFixed(1)} min`],
+              ["average processing", `${(efficiency.data.avg_processing_ms / 1000).toFixed(1)} s`],
+            ]}
+          />
           {efficiency.data.reviewers.length > 0 && (
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-              <table className="min-w-full divide-y divide-slate-200 text-sm">
-                <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  <tr>
-                    <th className="px-4 py-3">Reviewer</th>
-                    <th className="px-4 py-3">Documents</th>
-                    <th className="px-4 py-3">Avg / Doc</th>
+            <table className="rows mt-8">
+              <thead>
+                <tr>
+                  <th>Reviewer</th>
+                  <th>Documents</th>
+                  <th>Average each</th>
+                </tr>
+              </thead>
+              <tbody>
+                {efficiency.data.reviewers.map((r) => (
+                  <tr key={r.reviewer}>
+                    <td className="break-all font-medium">{r.reviewer}</td>
+                    <td>{r.documents}</td>
+                    <td>{(r.avg_seconds_per_doc / 60).toFixed(1)} min</td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {efficiency.data.reviewers.map((r) => (
-                    <tr key={r.reviewer}>
-                      <td className="px-4 py-3 font-medium text-slate-800">
-                        {r.reviewer}
-                      </td>
-                      <td className="px-4 py-3 text-slate-600">{r.documents}</td>
-                      <td className="px-4 py-3 text-slate-600">
-                        {(r.avg_seconds_per_doc / 60).toFixed(1)} min
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           )}
         </section>
       )}
 
       {(accuracy.isError || efficiency.isError) && (
-        <p className="text-sm text-rose-600">Failed to load metrics.</p>
+        <p role="alert" className="mt-8 text-sm text-stop">
+          Failed to load metrics.
+        </p>
       )}
     </div>
   );

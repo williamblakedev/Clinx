@@ -18,68 +18,59 @@ export function DocumentList() {
   });
 
   if (isLoading) {
-    return <p className="text-sm text-slate-500">Loading documents…</p>;
+    return <p className="text-sm text-ink-2">Loading documents…</p>;
   }
   if (isError) {
     return (
-      <p className="text-sm text-rose-600">
+      <p className="text-sm text-stop">
         Could not load documents: {(error as Error).message}
       </p>
     );
   }
   if (!data || data.length === 0) {
     return (
-      <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">
-        No documents yet. Upload a clinical PDF to begin.
+      <p className="border-t border-rule pt-6 text-ink-2">
+        No documents yet.
       </p>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-          <tr>
-            <th className="px-4 py-3">Document</th>
-            <th className="px-4 py-3">Status</th>
-            <th className="px-4 py-3">Pages</th>
-            <th className="px-4 py-3">Uploaded</th>
-            <th className="px-4 py-3" />
+    <table className="rows">
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Status</th>
+          <th className="hidden sm:table-cell">Pages</th>
+          <th className="hidden sm:table-cell">Uploaded</th>
+          <th>
+            <span className="sr-only">Action</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.map((doc) => (
+          <tr key={doc.id}>
+            <td className="break-all font-medium">{doc.filename}</td>
+            <td>
+              <StatusBadge status={doc.status} />
+            </td>
+            <td className="hidden text-ink-2 sm:table-cell">{doc.page_count || "–"}</td>
+            <td className="hidden text-ink-2 sm:table-cell">{new Date(doc.created_at).toLocaleString()}</td>
+            <td className="text-right">
+              {isReviewable(doc.status) ? (
+                <Link href={`/documents/${doc.id}`} className="link">
+                  Review<span className="sr-only"> {doc.filename}</span>
+                </Link>
+              ) : doc.status === "failed" ? (
+                <span className="text-sm text-stop">{doc.error}</span>
+              ) : (
+                <span className="text-sm text-ink-3">Processing…</span>
+              )}
+            </td>
           </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {data.map((doc) => (
-            <tr key={doc.id} className="hover:bg-slate-50">
-              <td className="px-4 py-3 font-medium text-slate-800">
-                {doc.filename}
-              </td>
-              <td className="px-4 py-3">
-                <StatusBadge status={doc.status} />
-              </td>
-              <td className="px-4 py-3 text-slate-600">
-                {doc.page_count || "—"}
-              </td>
-              <td className="px-4 py-3 text-slate-500">
-                {new Date(doc.created_at).toLocaleString()}
-              </td>
-              <td className="px-4 py-3 text-right">
-                {isReviewable(doc.status) ? (
-                  <Link
-                    href={`/documents/${doc.id}`}
-                    className="font-medium text-brand-600 hover:text-brand-700"
-                  >
-                    Review →
-                  </Link>
-                ) : doc.status === "failed" ? (
-                  <span className="text-xs text-rose-600">{doc.error}</span>
-                ) : (
-                  <span className="text-xs text-slate-400">Processing…</span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+        ))}
+      </tbody>
+    </table>
   );
 }

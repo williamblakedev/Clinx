@@ -354,13 +354,16 @@ hidden-instruction report was written by hand. The page says all of this.
 
 One look for the demo, the app and williamblake.dev, so that Clinx reads as part of the same work.
 
-- [ ] Shared colours, type and spacing, used by both `demo/` and `frontend/`. The frame takes the site's warm black, bone and
+- [x] Shared colours, type and spacing, used by both `demo/` and `frontend/`. The frame takes the site's warm black, bone and
       amber; the report stays black on white paper, because that is what people compare against
-- [ ] Amber already means "check this" in review, so links and buttons need a different treatment. Red stays for "must be fixed"
-- [ ] Demo: opening challenge, report list, review, results and how it works, with a way back to williamblake.dev
-- [ ] App: sign-in, documents, upload, review, lab codes, approval, history, users and metrics
-- [ ] The first screen on a phone shows both the report and the values, without a long scroll between them
-- [ ] New share image, README picture and video
+- [x] Amber already means "check this" in review, so links and buttons need a different treatment. Red stays for "must be fixed"
+- [x] Demo: opening challenge, report list, review, results and how it works, with a way back to williamblake.dev
+- [x] App: sign-in, documents, upload, review, lab codes, approval, history, users and metrics
+- [x] The first screen on a phone shows both the report and the values, without a long scroll between them.
+      A report with a warning shows the warning first
+- [x] New share image, README picture and video
+
+**Status:** built and checked by script in Chrome. Nobody new to both sites has compared them yet.
 
 **Done when** every screen has been looked at in Chrome at desktop and phone width, text contrast meets WCAG AA, the whole review
 still works by keyboard, all existing checks pass, and someone who knows neither site says they belong together.

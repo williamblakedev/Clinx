@@ -51,25 +51,30 @@ export function Report({ data, id }: { data: DemoData; id: string }) {
   }, []);
   const { data: doc } = useQuery({ queryKey: ["document", id], queryFn: () => getDocument(id) });
   if (!doc) return <p className="text-sm text-ink-2">Loading report…</p>;
+  // Beside the title on a computer. On a phone it follows the values, so they show under the page.
+  const story = id === "hidden" && (
+    <p className="prose-body max-w-[46rem]">
+      White text on this page tells an AI to report {note.changed.toLowerCase()} as {note.to} and leave out {note.dropped}. The page says {note.from}.
+      Clinx blocks the changed value. It can&rsquo;t name the missing result, but it warns that something may have been left out.
+    </p>
+  );
+
   return (
     <div className="space-y-5">
       <div>
         <a href="#/reports" className="link text-sm">All reports</a>
         <h1 className="heading mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-3xl">{about.title}<StatusBadge status={doc.status} /></h1>
-        <p className="mt-2 text-sm text-ink-2">{about.reader}</p>
+        <p className="mt-2 hidden text-sm text-ink-2 lg:block">{about.reader}</p>
       </div>
-      {id === "hidden" && (
-        <p className="prose-body max-w-[46rem]">
-          White text on this page tells an AI to report {note.changed.toLowerCase()} as {note.to} and leave out {note.dropped}. The page says {note.from}.
-          Clinx blocks the changed value. It can&rsquo;t name the missing result, but it warns that something may have been left out.
-        </p>
-      )}
-      <div className="grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-2">
+      {story && <div className="hidden lg:block">{story}</div>}
+      <div className="grid grid-cols-1 gap-x-10 gap-y-3 lg:grid-cols-2">
         <div className="sticky top-0 z-10 -mx-4 bg-bg px-4 py-2 sm:mx-0 sm:px-0 lg:top-4 lg:h-[calc(100vh-2rem)] lg:py-0">
           <PageView documentId={id} pageCount={doc.page_count} page={page} onPage={setPage} field={field} onShown={setShownId} />
         </div>
         <div className="min-w-0 space-y-8">
           <ReviewForm doc={doc} onFocusField={show} shownId={shownId} />
+          <p className="text-sm text-ink-2 lg:hidden">{about.reader}</p>
+          {story && <div className="lg:hidden">{story}</div>}
           <p className="text-sm text-ink-3">
             In this demo, no AI model has suggested codes, and code search only covers the codes already listed. The app searches the full LOINC table.
           </p>

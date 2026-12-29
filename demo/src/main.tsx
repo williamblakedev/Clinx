@@ -54,7 +54,7 @@ function App({ data }: { data: DemoData }) {
           <a href={REPO} className="hidden py-1.5 text-ink-2 hover:text-ink sm:block">GitHub</a>
         </nav>
       </header>
-      <main className="mx-auto max-w-[1360px] px-4 pb-20 pt-12 sm:px-8 sm:pt-16">{body}</main>
+      <main className="mx-auto max-w-[1360px] px-4 pb-20 pt-5 sm:px-8 sm:pt-16">{body}</main>
       <footer className="mx-auto max-w-[1360px] px-4 pb-8 text-sm text-ink-3 sm:px-8">
         <p className="border-t border-rule pt-8">
           Every patient and report here is fictional. Clinx is a demonstration, not a medical device, so don&rsquo;t use it for care. The{" "}

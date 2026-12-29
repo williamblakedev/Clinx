@@ -2,57 +2,44 @@
 
 import { useAuth } from "@/lib/auth";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const LINKS = [["/", "Documents"], ["/queue", "Review queue"], ["/metrics", "Metrics"]];
 
 export function NavBar() {
   const { user, logout } = useAuth();
+  const path = usePathname();
+  const links = user?.role === "admin" ? [...LINKS, ["/admin/users", "Users"]] : LINKS;
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">
-              Cx
+    <header className="mx-auto flex max-w-[1360px] flex-wrap items-baseline gap-x-8 gap-y-3 px-4 pt-6 sm:px-8">
+      <Link href="/" className="heading text-2xl">
+        Clinx
+      </Link>
+      {user && (
+        <>
+          <nav className="order-last flex w-full flex-wrap gap-x-5 text-[0.9375rem] sm:order-none sm:w-auto sm:gap-x-7">
+            {links.map(([to, label]) => (
+              <Link
+                key={to}
+                href={to}
+                aria-current={path === to || (to === "/" && path.startsWith("/documents")) ? "page" : undefined}
+                className="py-1.5 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-[0.4em]"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-baseline gap-4 text-sm">
+            <span className="hidden text-ink-3 md:inline">
+              {user.email}, {user.role}
             </span>
-            <span className="text-lg font-semibold tracking-tight">Clinx</span>
-          </Link>
-          {user && (
-            <nav className="hidden items-center gap-4 text-sm text-slate-600 sm:flex">
-              <Link href="/" className="hover:text-slate-900">
-                Documents
-              </Link>
-              <Link href="/queue" className="hover:text-slate-900">
-                Review Queue
-              </Link>
-              <Link href="/metrics" className="hover:text-slate-900">
-                Metrics
-              </Link>
-              {user.role === "admin" && (
-                <Link href="/admin/users" className="hover:text-slate-900">
-                  Users
-                </Link>
-              )}
-            </nav>
-          )}
-        </div>
-        {user && (
-          <div className="flex items-center gap-3 text-sm">
-            <span className="text-slate-500">
-              {user.email}
-              <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
-                {user.role}
-              </span>
-            </span>
-            <button
-              type="button"
-              onClick={logout}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-700 hover:bg-slate-50"
-            >
+            <button type="button" onClick={logout} className="link">
               Sign out
             </button>
           </div>
-        )}
-      </div>
+        </>
+      )}
     </header>
   );
 }

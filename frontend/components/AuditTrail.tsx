@@ -44,17 +44,16 @@ export function AuditTrail({ documentId }: { documentId: string }) {
   });
 
   if (isLoading) {
-    return <p className="text-sm text-ink-2">Loading audit trail…</p>;
+    return <p className="text-sm text-ink-2">Loading…</p>;
   }
   if (!data || data.length === 0) {
-    return <p className="text-sm text-ink-2">No audit events yet.</p>;
+    return <p className="text-sm text-ink-2">No changes yet.</p>;
   }
 
   return (
-    <ol className="relative space-y-4 border-l border-rule pl-5">
+    <ol className="border-b border-rule">
       {data.map((entry) => (
-        <li key={entry.id} className="relative">
-          <span className="absolute -left-[1.42rem] top-1 h-2.5 w-2.5 rounded-sm bg-ink-3 ring-4 ring-raise" />
+        <li key={entry.id} className="border-t border-rule py-3">
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-sm font-medium text-ink">
               {LABELS[entry.event_type] ?? entry.event_type}

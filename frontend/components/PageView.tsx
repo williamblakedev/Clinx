@@ -80,11 +80,10 @@ export function PageView({
     return () => clearTimeout(timer);
   }, [visibleId, onShown]);
 
-  const button =
-    "btn-quiet";
+  const button = "btn-quiet";
 
   return (
-    <div className="flex h-[40vh] flex-col gap-2 lg:h-full">
+    <div className="flex h-[34vh] flex-col gap-2 lg:h-full">
       <div className="flex flex-wrap items-center gap-2 text-xs text-ink-2">
         {pageCount > 1 && (
           <>

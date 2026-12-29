@@ -51,6 +51,8 @@ Clinx ingests clinical PDFs, extracts demographics, vitals and labs with an LLM 
 - **Demo:** `demo/src/store.ts` repeats the server's review rules, so change both together. After changing the pipeline or the
   screens' data, run `python -m scripts.build_demo <LOINC zip>` from `backend/` (free). Label what read each report. Never use the
   seeds in `scripts/review_study.py`, because that would show participants the answers.
+- **Look:** `frontend/theme.cjs` holds the colours, type and shared classes for the app and the demo. Amber (`signal`) only means "a person
+  should look here", so links and buttons are never amber. The report stays black on white. Chart lines have their own colours.
 - **LOINC files** never go in Git (the few codes in `demo/public/data` carry the notice), and any screen or export guide that shows LOINC content keeps the notice in `codeset.py`.
 - **Few-shot examples** come only from validated documents in the same organization.
 - **Ollama** isn't in `registry.py`, so `resolve_chain` skips it even though `training/` packages a model for it.

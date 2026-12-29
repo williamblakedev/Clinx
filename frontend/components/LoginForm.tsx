@@ -1,5 +1,6 @@
 "use client";
 
+import { AuthError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 
@@ -17,47 +18,44 @@ export function LoginForm() {
     try {
       await login(email, password);
     } catch (err) {
-      setError((err as Error).message || "Login failed");
+      setError(err instanceof AuthError ? "Wrong email or password." : (err as Error).message || "Could not sign in.");
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <div className="mx-auto mt-16 max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-lg font-semibold text-slate-900">Sign in to Clinx</h1>
-      <p className="mt-1 text-sm text-slate-500">
-        Clinical Data Normalisation Platform
-      </p>
-      <form className="mt-6 space-y-4" onSubmit={onSubmit}>
-        <div>
-          <label className="text-xs font-medium text-slate-600">Email</label>
+    <div className="pt-[8vh]">
+      <h1 className="display text-[clamp(2.5rem,1.5rem+4.2vw,5.25rem)]">Sign in</h1>
+      <form className="mt-10 max-w-sm space-y-5" onSubmit={onSubmit}>
+        <label className="block text-sm font-medium">
+          Email
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="username"
             required
-            className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="input mt-1.5"
           />
-        </div>
-        <div>
-          <label className="text-xs font-medium text-slate-600">Password</label>
+        </label>
+        <label className="block text-sm font-medium">
+          Password
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
             required
-            className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+            className="input mt-1.5"
           />
-        </div>
-        {error && <p className="text-sm text-rose-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700 disabled:opacity-50"
-        >
+        </label>
+        {error && (
+          <p role="alert" className="text-sm text-stop">
+            {error}
+          </p>
+        )}
+        <button type="submit" disabled={busy} className="btn w-full">
           {busy ? "Signing in…" : "Sign in"}
         </button>
       </form>

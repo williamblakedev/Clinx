@@ -7,7 +7,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <p className="mt-16 text-center text-sm text-slate-500">Loading…</p>;
+    return <p className="text-sm text-ink-2">Loading…</p>;
   }
   if (!user) {
     return <LoginForm />;

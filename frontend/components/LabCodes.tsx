@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 const STATUS: Record<ResultCode["status"], [string, string]> = {
-  suggested: ["check suggestion", "bg-signal/10 text-signal-hot"],
+  suggested: ["check suggestion", "text-signal"],
   not_sure: ["not coded", "text-ink-3"],
   approved: ["approved", "text-ok"],
   rejected: ["rejected", "text-stop"],
@@ -91,7 +91,7 @@ function CodeRow({ doc, code, disabled }: { doc: DocumentDetail; code: ResultCod
         </button>
         {code.evidence.mixed ? (
           <span className="text-xs text-ink-2">Not saved for later: this document has several kinds of specimen</span>
-        ) : (code.status === "suggested" || open) && (
+        ) : (code.status === "suggested" || code.status === "approved" || open) && (
           <label className="flex items-center gap-1 text-xs text-ink-2">
             <input type="checkbox" className="accent-ink" checked={remember} disabled={busy} onChange={(e) => setRemember(e.target.checked)} />
             Apply to later documents too

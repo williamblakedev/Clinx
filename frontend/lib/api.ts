@@ -43,6 +43,17 @@ export class ValidationError extends Error {
 /** The chosen code is for another unit or specimen. A reviewer can still use it for this one result. */
 export class CodeConflictError extends Error {}
 
+/** The server's own explanation if it gave one, otherwise the status. */
+function reason(res: Response, text: string): string {
+  try {
+    const { detail } = JSON.parse(text);
+    if (typeof detail === "string") return detail;
+  } catch {
+    // not JSON
+  }
+  return `${res.status} ${res.statusText}${text && `: ${text}`}`;
+}
+
 export class AuthError extends Error {
   constructor(message = "Not authenticated") {
     super(message);
@@ -80,7 +91,7 @@ async function handle<T>(res: Response): Promise<T> {
         if (e instanceof ValidationError || e instanceof CodeConflictError) throw e;
       }
     }
-    throw new Error(`${res.status} ${res.statusText}: ${text}`);
+    throw new Error(reason(res, text));
   }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
@@ -293,7 +304,7 @@ export async function fetchDocumentFileBlob(id: string): Promise<Blob> {
   }
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`${res.status} ${res.statusText}: ${text}`);
+    throw new Error(reason(res, text));
   }
   return res.blob();
 }
@@ -326,7 +337,7 @@ async function triggerDownload(res: Response, filename: string): Promise<void> {
   }
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`${res.status} ${res.statusText}: ${text}`);
+    throw new Error(reason(res, text));
   }
   const blob = await res.blob();
   const url = window.URL.createObjectURL(blob);

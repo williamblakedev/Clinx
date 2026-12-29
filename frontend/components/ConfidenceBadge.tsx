@@ -25,7 +25,7 @@ export function ConfidenceBadge({ confidence }: { confidence: number }) {
       title={`Model confidence: ${pct}%`}
     >
       {t.label}
-      <span className="opacity-70">{pct}%</span>
+      <span className="font-normal">{pct}%</span>
     </span>
   );
 }

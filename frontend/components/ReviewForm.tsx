@@ -310,36 +310,38 @@ export function ReviewForm({
   return (
     <div className="space-y-5">
       {warnings}
-      <div>
-        <h2 className="heading text-2xl">
-          {reviewCount > 0 ? `${reviewCount} ${reviewCount === 1 ? "value" : "values"} to check` : "No values to check"}
-        </h2>
-        {correctionCount > 0 && (
-          <p className="mt-1 text-sm text-ink-2">
-            {correctionCount} must be corrected or confirmed before you can validate.
-          </p>
-        )}
-      </div>
-
-      {canWrite && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-2">
-          <button
-            type="button"
-            onClick={() => step(1)}
-            disabled={lowConfidenceQueue.length === 0}
-            className="btn"
-          >
-            {lowConfidenceQueue.length > 0 ? `Next to check (${lowConfidenceQueue.length} left)` : "Nothing left to check"}
-          </button>
-          <span className="hidden flex-wrap gap-x-3 gap-y-1 lg:flex">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h2 className="heading text-xl sm:text-2xl">
+            {reviewCount > 0 ? `${reviewCount} ${reviewCount === 1 ? "value" : "values"} to check` : "No values to check"}
+          </h2>
+          {canWrite && (
+            <button
+              type="button"
+              onClick={() => step(1)}
+              disabled={lowConfidenceQueue.length === 0}
+              className="btn"
+            >
+              {lowConfidenceQueue.length > 0 ? (
+                <span>
+                  Next<span className="max-sm:sr-only"> to check</span> ({lowConfidenceQueue.length} left)
+                </span>
+              ) : (
+                "Nothing left to check"
+              )}
+            </button>
+          )}
+        </div>
+        {canWrite && (
+          <p className="hidden flex-wrap gap-x-3 gap-y-1 text-xs text-ink-2 lg:flex">
             {[["N", "next"], ["P", "previous"], ["C", "confirm"], ["E", "edit"], ["Esc", "stop editing"], ["S", "save draft"], ["Ctrl/⌘ Enter", "save and validate"]].map(([key, does]) => (
               <span key={key} className="whitespace-nowrap">
                 <kbd className="rounded-sm border border-rule-strong px-1 font-mono text-xs">{key}</kbd> {does}
               </span>
             ))}
-          </span>
-        </div>
-      )}
+          </p>
+        )}
+      </div>
 
       <form className="space-y-8">
         {grouped.map(([group, fields]) => (
@@ -462,7 +464,7 @@ export function ReviewForm({
           </fieldset>
         ))}
 
-        <div className="sticky bottom-0 z-[2] flex flex-wrap items-center justify-between gap-3 border-t border-rule-strong bg-bg py-3">
+        <div className="sticky bottom-0 z-[2] flex items-center justify-between gap-3 border-t border-rule-strong bg-bg py-3">
           <span className="text-xs text-ink-2">
             {["validated", "approved", "exported"].includes(doc.status)
               ? "Signed off. Changing a value reopens the document, and it must be validated again."
@@ -470,7 +472,7 @@ export function ReviewForm({
                 ? `${correctionCount} must be corrected or confirmed first.`
                 : "Check the values, then validate."}
           </span>
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-2 whitespace-nowrap">
             <button
               type="button"
               disabled={!canWrite || (!isDirty && confirmedIds.size === 0) || mutation.isPending}

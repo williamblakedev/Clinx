@@ -86,110 +86,107 @@ export function WorkflowPanel({ doc }: { doc: DocumentDetail }) {
   const canExport =
     doc.status === "validated" || doc.status === "approved" || doc.status === "exported";
 
-  const btn =
-    "rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50";
+  const who = (id: string) => (id === user?.id ? "you" : users.data?.find((u) => u.id === id)?.email ?? id.slice(0, 8));
 
   return (
-    <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Workflow
-      </h2>
-
-      <div className="text-xs text-slate-500">
-        {doc.assigned_to
-          ? `Assigned to ${doc.assigned_to === user?.id ? "you" : doc.assigned_to.slice(0, 8)}`
-          : "Unassigned"}
-        {doc.locked_by &&
-          ` · Locked by ${doc.locked_by === user?.id ? "you" : doc.locked_by.slice(0, 8)}`}
+    <section aria-label="Sign-off" className="space-y-4 border-b border-rule pb-6">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <p className="mr-auto text-sm text-ink-2">
+          {doc.assigned_to ? `Assigned to ${who(doc.assigned_to)}` : "Not assigned"}
+          {doc.locked_by && `, locked by ${who(doc.locked_by)}`}
+        </p>
+        {canWrite && (
+          <>
+            {doc.assigned_to !== user?.id && (
+              <button type="button" className="btn-quiet" onClick={() => assignSelf.mutate()} disabled={assignSelf.isPending}>
+                Assign to me
+              </button>
+            )}
+            {!doc.locked_by && (
+              <button type="button" className="btn-quiet" onClick={() => lock.mutate()} disabled={lock.isPending}>
+                Lock and start review
+              </button>
+            )}
+            {doc.locked_by && !lockedByOther && (
+              <button type="button" className="btn-quiet" onClick={() => unlock.mutate()} disabled={unlock.isPending}>
+                Unlock
+              </button>
+            )}
+            {hasRole("admin") && doc.status === "validated" && (
+              <button type="button" className="btn" onClick={() => approve.mutate()} disabled={approve.isPending}>
+                Approve
+              </button>
+            )}
+          </>
+        )}
       </div>
 
-      {canWrite && (
-        <div className="flex flex-wrap gap-2">
-          <button className={btn} onClick={() => assignSelf.mutate()} disabled={assignSelf.isPending}>
-            Assign to me
-          </button>
-          {!doc.locked_by && (
-            <button className={btn} onClick={() => lock.mutate()} disabled={lock.isPending}>
-              Lock & start review
-            </button>
-          )}
-          {doc.locked_by && !lockedByOther && (
-            <button className={btn} onClick={() => unlock.mutate()} disabled={unlock.isPending}>
-              Unlock
-            </button>
-          )}
-          {hasRole("admin") && doc.status === "validated" && (
-            <button
-              className="rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-50"
-              onClick={() => approve.mutate()}
-              disabled={approve.isPending}
-            >
-              Approve
-            </button>
-          )}
-        </div>
-      )}
-
-      {hasRole("admin") && users.data && users.data.length > 0 && (
-        <div className="flex items-center gap-2">
-          <label className="text-xs text-slate-500">Assign to:</label>
-          <select
-            className="rounded-md border border-slate-200 px-2 py-1 text-sm"
-            defaultValue=""
-            onChange={(e) => e.target.value && assignTo.mutate(e.target.value)}
-          >
-            <option value="" disabled>
-              Select user…
-            </option>
-            {users.data.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.email} ({u.role})
-              </option>
+      <details>
+        <summary className="cursor-pointer text-sm font-medium">{hasRole("admin") ? "Export, assign or delete" : "Export"}</summary>
+        <div className="mt-4 space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {(["json", "csv", "fhir"] as const).map((f) => (
+              <button
+                key={f}
+                type="button"
+                className="btn-quiet"
+                onClick={() => exporting.mutate(f)}
+                disabled={!canExport || exporting.isPending}
+              >
+                {f.toUpperCase()}
+              </button>
             ))}
-          </select>
-        </div>
-      )}
-
-      <div className="border-t border-slate-100 pt-3">
-        <p className="mb-2 text-xs font-medium text-slate-500">Export</p>
-        <div className="flex flex-wrap gap-2">
-          {(["json", "csv", "fhir"] as const).map((f) => (
-            <button
-              key={f}
-              className={btn}
-              onClick={() => exporting.mutate(f)}
-              disabled={!canExport || exporting.isPending}
-              title={canExport ? "" : "Validate (or approve) before export"}
-            >
-              {f.toUpperCase()}
+            <button type="button" className="btn-quiet" onClick={() => auditExport.mutate("json")}>
+              History as JSON
             </button>
-          ))}
-          <button className={btn} onClick={() => auditExport.mutate("json")}>
-            Audit JSON
-          </button>
-          <button className={btn} onClick={() => auditExport.mutate("pdf")}>
-            Audit PDF
-          </button>
+            <button type="button" className="btn-quiet" onClick={() => auditExport.mutate("pdf")}>
+              History as PDF
+            </button>
+            {!canExport && <p className="w-full text-sm text-ink-3">Validate the document before exporting its results.</p>}
+          </div>
+          {hasRole("admin") && (
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              {users.data && users.data.length > 0 && (
+                <label className="text-sm font-medium">
+                  Assign to
+                  <select
+                    className="input mt-1.5"
+                    defaultValue=""
+                    onChange={(e) => e.target.value && assignTo.mutate(e.target.value)}
+                  >
+                    <option value="" disabled>
+                      Choose a user
+                    </option>
+                    {users.data.map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.email} ({u.role})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <button
+                type="button"
+                className="btn-quiet text-stop"
+                onClick={() => {
+                  if (window.confirm("Soft-delete this document? It will be purged after the retention window.")) {
+                    remove.mutate();
+                  }
+                }}
+                disabled={remove.isPending}
+              >
+                Delete document
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      </details>
 
-      {hasRole("admin") && (
-        <div className="border-t border-slate-100 pt-3">
-          <button
-            className="rounded-lg border border-rose-300 px-3 py-1.5 text-sm text-rose-700 hover:bg-rose-50 disabled:opacity-50"
-            onClick={() => {
-              if (window.confirm("Soft-delete this document? It will be purged after the retention window.")) {
-                remove.mutate();
-              }
-            }}
-            disabled={remove.isPending}
-          >
-            Delete document
-          </button>
-        </div>
+      {actionError && (
+        <p role="alert" className="text-sm text-stop">
+          {actionError}
+        </p>
       )}
-
-      {actionError && <p className="text-sm text-rose-600">{actionError}</p>}
     </section>
   );
 }
