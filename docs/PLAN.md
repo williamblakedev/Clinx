@@ -1,7 +1,7 @@
 # Clinx plan
 
 Started 26 December 2026. Phase 1 is built, Phase 2 is built except NZPOCS, Phase 3 is built except the timed reviews,
-which need people, and Phase 4 is this release. Phase 5 is ideas.
+which need people, and Phase 4 is this release. Phases 5 and 6 are planned, and Phase 7 is ideas.
 
 ## In one sentence
 
@@ -245,7 +245,7 @@ Every step, compared on the validation set (133 MIMIC and 56 NZ/UK names), as na
 - **Why no reranker:** it made MIMIC's first result worse and took 2.5 seconds a name.
 - Sonnet takes about 5 seconds for a batch of 8 tests. The app's search takes about 0.3 seconds a test.
 - All figures, without single answers, are in `backend/benchmarks/validation-result.json` and `locked-result.json`.
-- The agent in the rules above is a Phase 5 experiment.
+- The agent in the rules above is a Phase 7 experiment.
 
 **What this doesn't show:**
 
@@ -350,7 +350,45 @@ hidden-instruction report was written by hand. The page says all of this.
 
 **Why AGPL-3.0:** PyMuPDF already has that licence. Replacing it could change the text extraction behind the measured results.
 
-### Phase 5: Experiments
+### Phase 5: Redesign
+
+One look for the demo, the app and williamblake.dev, so that Clinx reads as part of the same work.
+
+- [ ] Shared colours, type and spacing, used by both `demo/` and `frontend/`. The frame takes the site's warm black, bone and
+      amber; the report stays black on white paper, because that is what people compare against
+- [ ] Amber already means "check this" in review, so links and buttons need a different treatment. Red stays for "must be fixed"
+- [ ] Demo: opening challenge, report list, review, results and how it works, with a way back to williamblake.dev
+- [ ] App: sign-in, documents, upload, review, lab codes, approval, history, users and metrics
+- [ ] The first screen on a phone shows both the report and the values, without a long scroll between them
+- [ ] New share image, README picture and video
+
+**Done when** every screen has been looked at in Chrome at desktop and phone width, text contrast meets WCAG AA, the whole review
+still works by keyboard, all existing checks pass, and someone who knows neither site says they belong together.
+
+### Phase 6: Try your own report
+
+A visitor uploads a report of up to 3 pages and sees the real pipeline read it live, in the same review screen.
+
+- [ ] One small service with one route: it takes a PDF, PNG or JPEG, runs the existing reading, extraction and checks, and
+      returns what the review screen needs. No sign-in, database, queue or lab-code import
+- [ ] Limits checked by the server before any model call: 3 pages, 5 MB, image size, text length and a time limit. More pages are refused with
+      a reason, never cut off quietly
+- [ ] Nothing is kept: the file is read in memory, and filenames, text and values never reach the logs. The page says
+      the text goes to Anthropic, and what their terms say about keeping it
+- [ ] "Fictional or fully anonymised reports only", with a box to tick and three sample reports to download and try
+- [ ] Spending stops by itself: a separate API workspace with a monthly limit, a daily limit in the service, a limit per visitor
+      and a bot check. When a limit is reached, the page says so and offers the saved reports
+- [ ] The service runs apart from any private system, because it opens files from strangers. The container has no other access and
+      a fixed maximum number of copies
+- [ ] The answer shows which model read the report, how long it took and what it cost
+
+**Done when** 20 new synthetic reports give the same result through the live page as through the pipeline; oversized,
+damaged, password-protected and hidden-instruction files are all refused or flagged; a test proves that the spending limit
+stops new calls; and a search of the logs after those runs finds no report text.
+
+**What this can't prove:** a visitor's report has no known answers, so the live page adds nothing to the measured results.
+
+### Phase 7: Experiments
 
 Each runs only if Phases 1 to 3 show a gap it could close.
 
