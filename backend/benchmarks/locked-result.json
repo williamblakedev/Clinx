@@ -1,0 +1,256 @@
+{
+ "split": "locked",
+ "loinc": "2.83",
+ "sets": {
+  "MIMIC": {
+   "keyword": {
+    "n": 169,
+    "top1": {
+     "hits": 29,
+     "interval": [
+      0.0915032679738562,
+      0.25149700598802394
+     ]
+    },
+    "top5": {
+     "hits": 81,
+     "interval": [
+      0.3860759493670886,
+      0.5657142857142857
+     ]
+    },
+    "top10": {
+     "hits": 110,
+     "interval": [
+      0.5668449197860963,
+      0.7379679144385026
+     ]
+    },
+    "top20": {
+     "hits": 125,
+     "interval": [
+      0.6727272727272727,
+      0.8074866310160428
+     ]
+    }
+   },
+   "keyword+checks": {
+    "n": 169,
+    "top1": {
+     "hits": 94,
+     "interval": [
+      0.46875,
+      0.6349206349206349
+     ]
+    },
+    "top5": {
+     "hits": 128,
+     "interval": [
+      0.6866666666666666,
+      0.8265895953757225
+     ]
+    },
+    "top10": {
+     "hits": 134,
+     "interval": [
+      0.7310344827586207,
+      0.8516483516483516
+     ]
+    },
+    "top20": {
+     "hits": 139,
+     "interval": [
+      0.7625,
+      0.8766233766233766
+     ]
+    }
+   },
+   "app": {
+    "n": 169,
+    "top1": {
+     "hits": 94,
+     "interval": [
+      0.46875,
+      0.6349206349206349
+     ]
+    },
+    "top5": {
+     "hits": 134,
+     "interval": [
+      0.7225806451612903,
+      0.8588957055214724
+     ]
+    },
+    "top10": {
+     "hits": 143,
+     "interval": [
+      0.7865168539325843,
+      0.903448275862069
+     ]
+    },
+    "top20": {
+     "hits": 148,
+     "interval": [
+      0.8181818181818182,
+      0.9295774647887324
+     ]
+    }
+   },
+   "model": {
+    "right": 116,
+    "wrong": 34,
+    "unsure": 19,
+    "wrong_but_same_test": 10,
+    "withdrawn": 0,
+    "cost_usd": 0.4104,
+    "seconds_per_call": 5.4,
+    "right_interval": [
+     0.6086956521739131,
+     0.7549407114624506
+    ],
+    "gain_over_keyword": {
+     "names": 87,
+     "interval": [
+      0.4207650273224044,
+      0.6065573770491803
+     ]
+    },
+    "gain_over_keyword+checks": {
+     "names": 22,
+     "interval": [
+      0.04975124378109453,
+      0.2125
+     ]
+    }
+   }
+  },
+  "NZ/UK (labels not yet checked)": {
+   "keyword": {
+    "n": 43,
+    "top1": {
+     "hits": 1,
+     "interval": [
+      0.0,
+      0.06666666666666667
+     ]
+    },
+    "top5": {
+     "hits": 6,
+     "interval": [
+      0.02564102564102564,
+      0.2692307692307692
+     ]
+    },
+    "top10": {
+     "hits": 15,
+     "interval": [
+      0.20454545454545456,
+      0.5116279069767442
+     ]
+    },
+    "top20": {
+     "hits": 24,
+     "interval": [
+      0.3684210526315789,
+      0.7560975609756098
+     ]
+    }
+   },
+   "keyword+checks": {
+    "n": 43,
+    "top1": {
+     "hits": 30,
+     "interval": [
+      0.5476190476190477,
+      0.8378378378378378
+     ]
+    },
+    "top5": {
+     "hits": 35,
+     "interval": [
+      0.6923076923076923,
+      0.925
+     ]
+    },
+    "top10": {
+     "hits": 37,
+     "interval": [
+      0.7708333333333334,
+      0.9487179487179487
+     ]
+    },
+    "top20": {
+     "hits": 38,
+     "interval": [
+      0.8,
+      0.972972972972973
+     ]
+    }
+   },
+   "app": {
+    "n": 43,
+    "top1": {
+     "hits": 30,
+     "interval": [
+      0.5476190476190477,
+      0.8378378378378378
+     ]
+    },
+    "top5": {
+     "hits": 38,
+     "interval": [
+      0.7631578947368421,
+      0.9761904761904762
+     ]
+    },
+    "top10": {
+     "hits": 42,
+     "interval": [
+      0.9347826086956522,
+      1.0
+     ]
+    },
+    "top20": {
+     "hits": 42,
+     "interval": [
+      0.9347826086956522,
+      1.0
+     ]
+    }
+   },
+   "model": {
+    "right": 41,
+    "wrong": 2,
+    "unsure": 0,
+    "wrong_but_same_test": 0,
+    "withdrawn": 0,
+    "cost_usd": 0.102,
+    "seconds_per_call": 3.8,
+    "right_interval": [
+     0.8888888888888888,
+     1.0
+    ],
+    "gain_over_keyword": {
+     "names": 40,
+     "interval": [
+      0.8653846153846154,
+      1.0
+     ]
+    },
+    "gain_over_keyword+checks": {
+     "names": 11,
+     "interval": [
+      0.1282051282051282,
+      0.4
+     ]
+    }
+   }
+  }
+ },
+ "date": "2026-12-28",
+ "design": "app",
+ "model": "claude-sonnet-5-6",
+ "prompt_version": "c1.1",
+ "offered": 20,
+ "notice": "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+}

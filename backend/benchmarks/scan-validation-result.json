@@ -1,0 +1,368 @@
+{
+ "split": "validation",
+ "reports": 160,
+ "reader": "copies the OCR text",
+ "version": "r2",
+ "min_confidence": 80.0,
+ "date": "2026-12-29",
+ "rules": {
+  "certainty only, certainty 0+": {
+   "skipped": 1180,
+   "rows": 2482,
+   "wrong": 114,
+   "low": 0.07445887445887446,
+   "high": 0.12186689714779603
+  },
+  "certainty only, certainty 50+": {
+   "skipped": 1064,
+   "rows": 2482,
+   "wrong": 70,
+   "low": 0.047315741583257506,
+   "high": 0.08729388942774007
+  },
+  "certainty only, certainty 60+": {
+   "skipped": 1024,
+   "rows": 2482,
+   "wrong": 59,
+   "low": 0.03969754253308128,
+   "high": 0.07939914163090128
+  },
+  "certainty only, certainty 70+": {
+   "skipped": 954,
+   "rows": 2482,
+   "wrong": 44,
+   "low": 0.03033175355450237,
+   "high": 0.06382978723404255
+  },
+  "certainty only, certainty 80+": {
+   "skipped": 848,
+   "rows": 2482,
+   "wrong": 29,
+   "low": 0.02035928143712575,
+   "high": 0.05036855036855037
+  },
+  "certainty only, certainty 85+": {
+   "skipped": 769,
+   "rows": 2482,
+   "wrong": 22,
+   "low": 0.014906832298136646,
+   "high": 0.04539385847797063
+  },
+  "certainty only, certainty 90+": {
+   "skipped": 532,
+   "rows": 2482,
+   "wrong": 12,
+   "low": 0.009416195856873822,
+   "high": 0.03900935841496699
+  },
+  "certainty only, certainty 93+": {
+   "skipped": 254,
+   "rows": 2482,
+   "wrong": 1,
+   "low": 0.0,
+   "high": 0.02196047098868831
+  },
+  "certainty only, certainty 95+": {
+   "skipped": 168,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.02235547155054422
+  },
+  "certainty only, certainty 96+": {
+   "skipped": 54,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 6.938893903907228e-18,
+   "high": 0.06641586678100189
+  },
+  "two reads, certainty 0+": {
+   "skipped": 780,
+   "rows": 2482,
+   "wrong": 10,
+   "low": 0.004694835680751174,
+   "high": 0.023437912440167116
+  },
+  "two reads, certainty 50+": {
+   "skipped": 740,
+   "rows": 2482,
+   "wrong": 7,
+   "low": 0.0027210884353741495,
+   "high": 0.019396241982863945
+  },
+  "two reads, certainty 60+": {
+   "skipped": 721,
+   "rows": 2482,
+   "wrong": 6,
+   "low": 0.0014619883040935672,
+   "high": 0.018035944998625403
+  },
+  "two reads, certainty 70+": {
+   "skipped": 684,
+   "rows": 2482,
+   "wrong": 6,
+   "low": 0.0015360983102918587,
+   "high": 0.01900466071642818
+  },
+  "two reads, certainty 80+": {
+   "skipped": 633,
+   "rows": 2482,
+   "wrong": 4,
+   "low": 0.0,
+   "high": 0.016134258561346867
+  },
+  "two reads, certainty 85+": {
+   "skipped": 589,
+   "rows": 2482,
+   "wrong": 2,
+   "low": 0.0,
+   "high": 0.012295474946982132
+  },
+  "two reads, certainty 90+": {
+   "skipped": 412,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.009238132981404456
+  },
+  "two reads, certainty 93+": {
+   "skipped": 207,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.018220313258863523
+  },
+  "two reads, certainty 95+": {
+   "skipped": 141,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.026522766939884673
+  },
+  "two reads, certainty 96+": {
+   "skipped": 50,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.07135003417431873
+  },
+  "two reads + decimals, certainty 0+": {
+   "skipped": 699,
+   "rows": 2482,
+   "wrong": 2,
+   "low": 0.0,
+   "high": 0.010372007569723367
+  },
+  "two reads + decimals, certainty 50+": {
+   "skipped": 669,
+   "rows": 2482,
+   "wrong": 1,
+   "low": 0.0,
+   "high": 0.008418078720373354
+  },
+  "two reads + decimals, certainty 60+": {
+   "skipped": 652,
+   "rows": 2482,
+   "wrong": 1,
+   "low": 0.0,
+   "high": 0.008636241228933274
+  },
+  "two reads + decimals, certainty 70+": {
+   "skipped": 619,
+   "rows": 2482,
+   "wrong": 1,
+   "low": 0.0,
+   "high": 0.009093723045832412
+  },
+  "two reads + decimals, certainty 80+": {
+   "skipped": 573,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.0066597138625230905
+  },
+  "two reads + decimals, certainty 85+": {
+   "skipped": 536,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.007116161481441964
+  },
+  "two reads + decimals, certainty 90+": {
+   "skipped": 370,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.010276009946458605
+  },
+  "two reads + decimals, certainty 93+": {
+   "skipped": 176,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 1.734723475976807e-18,
+   "high": 0.021361019919751596
+  },
+  "two reads + decimals, certainty 95+": {
+   "skipped": 123,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.03028659367273828
+  },
+  "two reads + decimals, certainty 96+": {
+   "skipped": 45,
+   "rows": 2482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.07865426194064076
+  }
+ },
+ "layout": {
+  "dated": {
+   "skipped": 243,
+   "rows": 1056,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.015563016930695634
+  },
+  "panel": {
+   "skipped": 240,
+   "rows": 944,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.015754489799935698
+  },
+  "remarks": {
+   "skipped": 90,
+   "rows": 482,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.04093706842168078
+  }
+ },
+ "font": {
+  "Courier": {
+   "skipped": 78,
+   "rows": 741,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.04693945377411976
+  },
+  "Helvetica": {
+   "skipped": 92,
+   "rows": 489,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.04008280329209862
+  },
+  "Helvetica-Bold": {
+   "skipped": 279,
+   "rows": 646,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.013582160474272523
+  },
+  "Times-Roman": {
+   "skipped": 124,
+   "rows": 606,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.030049686487027695
+  }
+ },
+ "damage": {
+  "blur": {
+   "skipped": 62,
+   "rows": 750,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.05834609122500061
+  },
+  "clean": {
+   "skipped": 198,
+   "rows": 510,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.01903274647049964
+  },
+  "low resolution": {
+   "skipped": 207,
+   "rows": 676,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.018220313258863523
+  },
+  "speckle": {
+   "skipped": 106,
+   "rows": 546,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.034973998922084165
+  }
+ },
+ "row_errors": [],
+ "review_reasons": [
+  [
+   "scan_reads_differ",
+   779
+  ],
+  [
+   "scan_unclear",
+   240
+  ],
+  [
+   "scan_incomplete",
+   149
+  ],
+  [
+   "scan_extra_text",
+   117
+  ],
+  [
+   "scan_decimals",
+   47
+  ],
+  [
+   "name_incomplete",
+   27
+  ],
+  [
+   "scanned",
+   27
+  ],
+  [
+   "in_doubt",
+   22
+  ],
+  [
+   "several_values",
+   22
+  ],
+  [
+   "scan_no_range",
+   16
+  ],
+  [
+   "loose_match",
+   11
+  ],
+  [
+   "no_date",
+   4
+  ],
+  [
+   "value_not_in_quote",
+   1
+  ],
+  [
+   "cut_short",
+   1
+  ]
+ ],
+ "fields_not_flagged": {
+  "fields": 6228,
+  "of": 8847,
+  "wrong": 0
+ },
+ "not_read": 683
+}

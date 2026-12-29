@@ -1,0 +1,1066 @@
+{
+ "about": "Common tests as NZ and UK laboratories print them, with the LOINC codes that are right for each. Where more than one is listed, the report does not say enough to separate them (for example, whether a count was automated).",
+ "checked_by": null,
+ "labelled": "Drafted by an AI model (Claude) on 2026-12-28 and checked only for being active codes in LOINC 2.83. NOT yet checked by a qualified person.",
+ "loinc_version": "2.83",
+ "notice": "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.",
+ "tests": [
+  {
+   "names": [
+    "Haemoglobin",
+    "Hb",
+    "HGB"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "718-7",
+     "display": "Hemoglobin [Mass/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Haematocrit",
+    "Hct",
+    "PCV"
+   ],
+   "unit": "L/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "4544-3",
+     "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+    },
+    {
+     "code": "20570-8",
+     "display": "Hematocrit [Volume Fraction] of Blood by calculation"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Red Cell Count",
+    "RBC",
+    "Erythrocytes"
+   ],
+   "unit": "x10^12/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "789-8",
+     "display": "Erythrocytes [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26453-1",
+     "display": "Erythrocytes [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "MCV",
+    "Mean Cell Volume"
+   ],
+   "unit": "fL",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "787-2",
+     "display": "MCV [Entitic mean volume] in Red Blood Cells by Automated count"
+    },
+    {
+     "code": "30428-7",
+     "display": "MCV [Entitic mean volume] in Red Blood Cells"
+    }
+   ]
+  },
+  {
+   "names": [
+    "MCH",
+    "Mean Cell Haemoglobin"
+   ],
+   "unit": "pg",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "785-6",
+     "display": "MCH [Entitic mass] by Automated count"
+    },
+    {
+     "code": "28539-5",
+     "display": "MCH [Entitic mass]"
+    }
+   ]
+  },
+  {
+   "names": [
+    "MCHC"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "786-4",
+     "display": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count"
+    },
+    {
+     "code": "28540-3",
+     "display": "MCHC [Entitic Mass/volume] in Red Blood Cells"
+    }
+   ]
+  },
+  {
+   "names": [
+    "White Cell Count",
+    "WCC",
+    "WBC",
+    "Leucocytes"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "6690-2",
+     "display": "Leukocytes [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26464-8",
+     "display": "Leukocytes [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Platelets",
+    "Plt",
+    "Platelet Count"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "777-3",
+     "display": "Platelets [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26515-7",
+     "display": "Platelets [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Neutrophils",
+    "Neuts",
+    "Neutrophil Count"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "751-8",
+     "display": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26499-4",
+     "display": "Neutrophils [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Lymphocytes",
+    "Lymphs"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "731-0",
+     "display": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26474-7",
+     "display": "Lymphocytes [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Monocytes",
+    "Monos"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "742-7",
+     "display": "Monocytes [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26484-6",
+     "display": "Monocytes [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Eosinophils",
+    "Eos"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "711-2",
+     "display": "Eosinophils [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26449-9",
+     "display": "Eosinophils [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Basophils",
+    "Basos"
+   ],
+   "unit": "x10^9/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "704-7",
+     "display": "Basophils [#/volume] in Blood by Automated count"
+    },
+    {
+     "code": "26444-0",
+     "display": "Basophils [#/volume] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Sodium",
+    "Na",
+    "Na+"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2951-2",
+     "display": "Sodium [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Potassium",
+    "K",
+    "Serum Potassium"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2823-3",
+     "display": "Potassium [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Chloride",
+    "Cl"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2075-0",
+     "display": "Chloride [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Bicarbonate",
+    "HCO3",
+    "Total CO2"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "1963-8",
+     "display": "Bicarbonate [Moles/volume] in Serum or Plasma"
+    },
+    {
+     "code": "2028-9",
+     "display": "Carbon dioxide, total [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Urea",
+    "Serum Urea"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "22664-7",
+     "display": "Urea [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Creatinine",
+    "Creat",
+    "Serum Creatinine"
+   ],
+   "unit": "umol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14682-9",
+     "display": "Creatinine [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "eGFR",
+    "Estimated GFR",
+    "eGFR (CKD-EPI)"
+   ],
+   "unit": "mL/min/1.73m2",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "62238-1",
+     "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M"
+    },
+    {
+     "code": "98979-8",
+     "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Glucose",
+    "Plasma Glucose",
+    "Random Glucose"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14749-6",
+     "display": "Glucose [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "HbA1c",
+    "HbA1c (IFCC)",
+    "Glycated Haemoglobin"
+   ],
+   "unit": "mmol/mol",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "59261-8",
+     "display": "Hemoglobin A1c/Hemoglobin.total standardized per IFCC-RMP for CDT in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "HbA1c",
+    "HbA1c (DCCT)"
+   ],
+   "unit": "%",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "4548-4",
+     "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Calcium",
+    "Total Calcium",
+    "Ca"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2000-8",
+     "display": "Calcium [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Adjusted Calcium",
+    "Corrected Calcium",
+    "Calcium (albumin adjusted)"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "29265-6",
+     "display": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Phosphate",
+    "Inorganic Phosphate",
+    "PO4"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14879-1",
+     "display": "Phosphate [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Magnesium",
+    "Mg"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2601-3",
+     "display": "Magnesium [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Urate",
+    "Uric Acid"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14933-6",
+     "display": "Urate [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Bilirubin",
+    "Total Bilirubin",
+    "T Bili"
+   ],
+   "unit": "umol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14631-6",
+     "display": "Bilirubin.total [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Conjugated Bilirubin",
+    "Direct Bilirubin"
+   ],
+   "unit": "umol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14629-0",
+     "display": "Bilirubin.direct [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "ALT",
+    "Alanine Transaminase",
+    "Alanine Aminotransferase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "1742-6",
+     "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "AST",
+    "Aspartate Transaminase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "1920-8",
+     "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "ALP",
+    "Alkaline Phosphatase",
+    "Alk Phos"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "6768-6",
+     "display": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "GGT",
+    "Gamma GT",
+    "Gamma-Glutamyl Transferase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2324-2",
+     "display": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Albumin",
+    "Alb",
+    "Serum Albumin"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "1751-7",
+     "display": "Albumin [Mass/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Total Protein",
+    "Protein"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2885-2",
+     "display": "Protein [Mass/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Globulin",
+    "Globulins"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "10834-0",
+     "display": "Globulin [Mass/volume] in Serum by calculation"
+    }
+   ]
+  },
+  {
+   "names": [
+    "CRP",
+    "C-Reactive Protein",
+    "C Reactive Protein"
+   ],
+   "unit": "mg/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "1988-5",
+     "display": "C reactive protein [Mass/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Cholesterol",
+    "Total Cholesterol"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14647-2",
+     "display": "Cholesterol [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "HDL Cholesterol",
+    "HDL"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14646-4",
+     "display": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "LDL Cholesterol",
+    "LDL Cholesterol (calculated)"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "39469-2",
+     "display": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Triglycerides",
+    "Triglyceride",
+    "Trigs"
+   ],
+   "unit": "mmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14927-8",
+     "display": "Triglyceride [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "TSH",
+    "Thyroid Stimulating Hormone"
+   ],
+   "unit": "mIU/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "3016-3",
+     "display": "Thyrotropin [Units/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Free T4",
+    "FT4",
+    "Free Thyroxine"
+   ],
+   "unit": "pmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14920-3",
+     "display": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Free T3",
+    "FT3"
+   ],
+   "unit": "pmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14928-6",
+     "display": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Ferritin",
+    "Serum Ferritin"
+   ],
+   "unit": "ug/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2276-4",
+     "display": "Ferritin [Mass/volume] in Serum or Plasma"
+    },
+    {
+     "code": "20567-4",
+     "display": "Ferritin [Mass/volume] in Serum or Plasma by Immunoassay"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Iron",
+    "Serum Iron"
+   ],
+   "unit": "umol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14798-3",
+     "display": "Iron [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Transferrin"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "3034-6",
+     "display": "Transferrin [Mass/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Transferrin Saturation",
+    "Iron Saturation",
+    "TSAT"
+   ],
+   "unit": "%",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2502-3",
+     "display": "Iron saturation [Mass Fraction] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Vitamin B12",
+    "B12"
+   ],
+   "unit": "pmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14685-2",
+     "display": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Folate",
+    "Serum Folate"
+   ],
+   "unit": "nmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14732-2",
+     "display": "Folate [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Vitamin D",
+    "25-OH Vitamin D",
+    "25-Hydroxyvitamin D"
+   ],
+   "unit": "nmol/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "68438-1",
+     "display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma"
+    },
+    {
+     "code": "14635-7",
+     "display": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "PSA",
+    "Prostate Specific Antigen"
+   ],
+   "unit": "ug/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2857-1",
+     "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+     "code": "35741-8",
+     "display": "Prostate specific Ag [Mass/volume] in Serum or Plasma by Detection limit <= 0.01 ng/mL"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Troponin T",
+    "hs-Troponin T",
+    "High Sensitivity Troponin T"
+   ],
+   "unit": "ng/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "67151-1",
+     "display": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    }
+   ]
+  },
+  {
+   "names": [
+    "hs-Troponin I",
+    "High Sensitivity Troponin I"
+   ],
+   "unit": "ng/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "89579-7",
+     "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+    }
+   ]
+  },
+  {
+   "names": [
+    "INR",
+    "INR (Prothrombin)"
+   ],
+   "unit": "",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "6301-6",
+     "display": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+     "code": "34714-6",
+     "display": "INR in Blood by Coagulation assay"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Prothrombin Time",
+    "PT"
+   ],
+   "unit": "s",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "5902-2",
+     "display": "Prothrombin time (PT)"
+    }
+   ]
+  },
+  {
+   "names": [
+    "APTT",
+    "Activated Partial Thromboplastin Time"
+   ],
+   "unit": "s",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14979-9",
+     "display": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+     "code": "3173-2",
+     "display": "aPTT in Blood by Coagulation assay"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Fibrinogen"
+   ],
+   "unit": "g/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "3255-7",
+     "display": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay"
+    }
+   ]
+  },
+  {
+   "names": [
+    "ESR",
+    "Erythrocyte Sedimentation Rate"
+   ],
+   "unit": "mm/h",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "4537-7",
+     "display": "Erythrocyte [Sedimentation Rate] in Blood by Westergren method"
+    },
+    {
+     "code": "30341-2",
+     "display": "Erythrocyte [Sedimentation Rate] in Blood"
+    }
+   ]
+  },
+  {
+   "names": [
+    "CK",
+    "Creatine Kinase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "2157-6",
+     "display": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "LDH",
+    "Lactate Dehydrogenase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "14804-9",
+     "display": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Amylase",
+    "Serum Amylase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "1798-8",
+     "display": "Amylase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Lipase"
+   ],
+   "unit": "U/L",
+   "specimen": "blood",
+   "codes": [
+    {
+     "code": "3040-3",
+     "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Urine Creatinine",
+    "Creatinine"
+   ],
+   "unit": "mmol/L",
+   "specimen": "urine",
+   "codes": [
+    {
+     "code": "14683-7",
+     "display": "Creatinine [Moles/volume] in Urine"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Urine Sodium",
+    "Sodium"
+   ],
+   "unit": "mmol/L",
+   "specimen": "urine",
+   "codes": [
+    {
+     "code": "2955-3",
+     "display": "Sodium [Moles/volume] in Urine"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Urine Potassium",
+    "Potassium"
+   ],
+   "unit": "mmol/L",
+   "specimen": "urine",
+   "codes": [
+    {
+     "code": "2828-2",
+     "display": "Potassium [Moles/volume] in Urine"
+    }
+   ]
+  },
+  {
+   "names": [
+    "Albumin/Creatinine Ratio",
+    "ACR",
+    "Urine ACR"
+   ],
+   "unit": "mg/mmol",
+   "specimen": "urine",
+   "codes": [
+    {
+     "code": "14585-4",
+     "display": "Albumin/Creatinine [Molar ratio] in Urine"
+    }
+   ]
+  }
+ ]
+}

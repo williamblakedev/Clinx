@@ -1,0 +1,162 @@
+{
+ "split": "test",
+ "reports": 300,
+ "reader": "copies the OCR text",
+ "version": "r1",
+ "min_confidence": 80.0,
+ "date": "2026-12-28",
+ "rules": {
+  "fixed, certainty 80+": {
+   "skipped": 1443,
+   "rows": 4669,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.00265516280427657
+  }
+ },
+ "layout": {
+  "dated": {
+   "skipped": 756,
+   "rows": 2206,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.005055790575298851
+  },
+  "panel": {
+   "skipped": 438,
+   "rows": 1472,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.008694518578603734
+  },
+  "remarks": {
+   "skipped": 249,
+   "rows": 991,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.01519370230215281
+  }
+ },
+ "font": {
+  "Arial Narrow": {
+   "skipped": 135,
+   "rows": 978,
+   "wrong": 0,
+   "low": 1.734723475976807e-18,
+   "high": 0.027668940720936668
+  },
+  "Georgia": {
+   "skipped": 232,
+   "rows": 818,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.01628889898983046
+  },
+  "Tahoma": {
+   "skipped": 395,
+   "rows": 1145,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.009631893964922415
+  },
+  "Trebuchet MS": {
+   "skipped": 286,
+   "rows": 708,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.013254136052243707
+  },
+  "Verdana": {
+   "skipped": 395,
+   "rows": 1020,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.009631893964922415
+  }
+ },
+ "damage": {
+  "clean": {
+   "skipped": 457,
+   "rows": 1045,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.008336052995215708
+  },
+  "faded": {
+   "skipped": 324,
+   "rows": 781,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.011717853988023486
+  },
+  "fax": {
+   "skipped": 325,
+   "rows": 889,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.011682220254371706
+  },
+  "shadow": {
+   "skipped": 9,
+   "rows": 1039,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.2991527535509594
+  },
+  "smeared": {
+   "skipped": 328,
+   "rows": 915,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.01157660763448585
+  }
+ },
+ "row_errors": [],
+ "review_reasons": [
+  [
+   "scan_reads_differ",
+   1278
+  ],
+  [
+   "scan_unclear",
+   475
+  ],
+  [
+   "scan_incomplete",
+   289
+  ],
+  [
+   "scan_extra_text",
+   245
+  ],
+  [
+   "scan_no_range",
+   95
+  ],
+  [
+   "no_date",
+   82
+  ],
+  [
+   "in_doubt",
+   65
+  ],
+  [
+   "several_values",
+   33
+  ],
+  [
+   "name_incomplete",
+   11
+  ],
+  [
+   "scan_decimals",
+   8
+  ],
+  [
+   "loose_match",
+   7
+  ]
+ ],
+ "not_read": 1100
+}

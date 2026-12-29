@@ -1,0 +1,135 @@
+{
+ "split": "test",
+ "reports": 10,
+ "reader": "claude-sonnet-5-6",
+ "version": "r1",
+ "min_confidence": 80.0,
+ "date": "2026-12-28",
+ "rules": {
+  "fixed, certainty 80+": {
+   "skipped": 57,
+   "rows": 145,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.06314100878346394
+  }
+ },
+ "layout": {
+  "dated": {
+   "skipped": 45,
+   "rows": 93,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.07865426194064076
+  },
+  "panel": {
+   "skipped": 9,
+   "rows": 16,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.2991527535509594
+  },
+  "remarks": {
+   "skipped": 3,
+   "rows": 36,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.5615060804490177
+  }
+ },
+ "font": {
+  "Arial Narrow": {
+   "skipped": 0,
+   "rows": 22,
+   "wrong": 0,
+   "low": null,
+   "high": null
+  },
+  "Georgia": {
+   "skipped": 2,
+   "rows": 8,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.6576280471103807
+  },
+  "Trebuchet MS": {
+   "skipped": 40,
+   "rows": 69,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.08762453925039232
+  },
+  "Verdana": {
+   "skipped": 15,
+   "rows": 46,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.20388926630434784
+  }
+ },
+ "damage": {
+  "clean": {
+   "skipped": 35,
+   "rows": 69,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.09890426758938868
+  },
+  "faded": {
+   "skipped": 9,
+   "rows": 16,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.2991527535509594
+  },
+  "fax": {
+   "skipped": 2,
+   "rows": 8,
+   "wrong": 0,
+   "low": 0.0,
+   "high": 0.6576280471103807
+  },
+  "shadow": {
+   "skipped": 0,
+   "rows": 33,
+   "wrong": 0,
+   "low": null,
+   "high": null
+  },
+  "smeared": {
+   "skipped": 11,
+   "rows": 19,
+   "wrong": 0,
+   "low": 2.7755575615628914e-17,
+   "high": 0.2588400172488141
+  }
+ },
+ "row_errors": [],
+ "review_reasons": [
+  [
+   "scan_reads_differ",
+   38
+  ],
+  [
+   "scan_unclear",
+   15
+  ],
+  [
+   "scan_incomplete",
+   1
+  ],
+  [
+   "scan_extra_text",
+   1
+  ],
+  [
+   "in_doubt",
+   1
+  ],
+  [
+   "scan_no_range",
+   1
+  ]
+ ],
+ "not_read": 33
+}
