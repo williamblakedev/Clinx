@@ -570,13 +570,26 @@ def test_capitalised_rest_of_a_name_on_the_line_below(extract):
 
 
 @pytest.mark.parametrize("blank", [None, "", " "])
-def test_a_result_without_a_value_is_flagged_on_its_name(extract, blank):
+def test_a_result_without_a_value_leaves_an_empty_field_to_fill(extract, blank):
     text = "Neutrophils | ALS | | 10^9/L | 2.0-7.5\nSodium | 140 | mmol/L"
     row = {**lab("1", "Neutrophils | ALS | | 10^9/L", name="Neutrophils", unit="10^9/L", date=None), "value": fv(blank, None)}
     out = extract(text=f"--- Page 1 ---\n{text}\n", labs=[row, lab("140", "Sodium | 140 | mmol/L", name="Sodium", unit="mmol/L", date=None)])
-    name = out["labs[0].test_name"]
-    assert name.review_required and name.issues == ["no_value"]
-    assert out["labs[1].test_name"].issues == []
+    empty = out["labs[0].value"]
+    assert (empty.value, empty.issues, empty.correction_required) == (None, ["no_value"], True)
+    assert empty.source_text == out["labs[0].test_name"].source_text and empty.source_page == 1  # shows the row on the page
+    assert out["labs[0].test_name"].issues == out["labs[1].value"].issues == []
+
+
+def test_a_result_without_a_value_or_a_date_says_both(extract):
+    text = "Collected: 01/02/2026\nSodium | 140 | mmol/L\nNeutrophils | ALS"
+    row = {**lab("1", "Neutrophils | ALS", name="Neutrophils", unit=None, date=None), "value": fv(None, None)}
+    out = extract(text=f"--- Page 1 ---\n{text}\n", labs=[row])
+    assert out["labs[0].value"].issues == ["no_value", "no_date"]
+
+
+def test_other_empty_columns_are_still_left_out(extract):
+    out = extract(text="--- Page 1 ---\nSodium | 140\n", labs=[lab("140", "Sodium | 140", name="Sodium", unit=None, date=None)])
+    assert set(out) == {"labs[0].test_name", "labs[0].value"}
 
 
 def test_years_old_contradicts(extract):

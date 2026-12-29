@@ -34,6 +34,7 @@ BLOCKING = {
     "negated": "The document says NOT before this result",
     "other_row": "The quoted source text belongs to a different test",
     "instruction_text": "Taken from text that tries to instruct an AI, not from a result",
+    "no_value": "No value was read for this test. Type it in if the page shows one, or confirm that there is none",
     "conflicting_values": "The document gives different values for this",
 }
 # The value may be right, but the text alone can't show it.
@@ -54,7 +55,6 @@ REVIEW = {
     "scan_no_range": "Read from a scan without a plain number and a reference range to check it against",
     "scan_incomplete": "Part of this row is missing or its unit isn't one we know, so the scan may have been misread",
     "scan_extra_text": "There is other text on this row of the scan: check whether it changes the result",
-    "no_value": "No value was read for this test. If the page shows one, add it as a missed result and clear this row",
     "no_date": "The report has dates, but none was given for this result",
     "unclear_date": "Several dates head this table: check which column the result is in",
     "conflicting_results": "The document gives a different result for this test on the same date",
@@ -1310,12 +1310,16 @@ def _flag_undated(rows: list, check: _Checker) -> list:
     if not check.any_result_date():
         return rows
     return [r.model_copy(update={"value": add_issue(r.value, "no_date")})
-            if (r.value.value or "").strip() and not (r.date.value or "").strip() else r for r in rows]
+            if ((r.value.value or "").strip() or "no_value" in r.value.issues) and not (r.date.value or "").strip() else r for r in rows]
 
 
 def _flag_valueless(labs: list[Lab]) -> list[Lab]:
-    """A test with no result has no value to flag, so its name says that something is missing."""
-    return [x.model_copy(update={"test_name": add_issue(x.test_name, "no_value")})
+    """A test with no result keeps an empty value for a reviewer to fill, which points at the test's name on the page."""
+    def empty(name: FieldValue) -> FieldValue:
+        return add_issue(FieldValue(source_page=name.source_page, source_text=name.source_text,
+                                    char_start=name.char_start, char_end=name.char_end), "no_value")
+
+    return [x.model_copy(update={"value": empty(x.test_name)})
             if (x.test_name.value or "").strip() and not (x.value.value or "").strip() else x for x in labs]
 
 
@@ -1329,10 +1333,11 @@ def _flag_scanned(record: ClinicalRecord, pages: set[int], scan_check=None) -> C
 
     def check_lab(lab: Lab) -> Lab:
         on_scan = any(getattr(lab, n).source_page in pages for n in type(lab).model_fields if (getattr(lab, n).value or "").strip())
-        if not on_scan or not (lab.value.value or "").strip():
+        if not on_scan:
             return lab
         problem, checks = scan_check(lab) if scan_check else ("scanned", {})
-        value = add_issue(lab.value, problem) if problem else lab.value
+        # A lost value already says so. Its row is still checked, because a reviewer completes it by typing the number.
+        value = add_issue(lab.value, problem) if problem and (lab.value.value or "").strip() else lab.value
         # The row's other fields can be the misread ones, so they are flagged as well as the result.
         others = {n: add_issue(getattr(lab, n), "scan_unclear") for n in checks.pop("doubtful", []) if n != "value"} if problem else {}
         return lab.model_copy(update={"value": value.model_copy(update={"decision": checks}), **others})
@@ -1372,6 +1377,6 @@ def check_record(record: ClinicalRecord, full_text: str, *, scanned_pages: set[i
     checked = ClinicalRecord(
         demographics=check.demographics(record.demographics),
         vitals=_flag_undated(_flag_disagreements(vitals, "type", check), check),
-        labs=_flag_valueless(_flag_undated(_flag_disagreements(labs, "test_name", check), check)),
+        labs=_flag_undated(_flag_valueless(_flag_disagreements(labs, "test_name", check)), check),
     )
     return _flag_scanned(checked, scanned_pages, scan_check) if scanned_pages else checked

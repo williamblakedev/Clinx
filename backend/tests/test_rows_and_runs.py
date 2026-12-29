@@ -86,6 +86,52 @@ def test_a_row_added_by_mistake_can_be_cleared(api, admin, reviewer, doc):  # no
     assert "Potassium" not in json.dumps(record)
 
 
+def _lose_a_value(doc):  # noqa: F811
+    """What the pipeline saves when the number of a result was lost on a scan."""
+    field = next(f for f in doc["fields"] if f["json_path"] == "labs[0].value")
+    with SessionLocal() as db:
+        db.execute(text("UPDATE extraction_fields SET value = NULL, corrected_value = NULL, confidence = 0, review_required = true, "
+                        "correction_required = true, issues = '[\"no_value\"]' WHERE id = :id"), {"id": field["id"]})
+        db.commit()
+    return field
+
+
+def test_a_lost_value_is_typed_into_its_own_row(api, admin, reviewer, doc):  # noqa: F811
+    field, labs = _lose_a_value(doc), len({f["json_path"].split(".")[0] for f in doc["fields"] if f["json_path"].startswith("labs")})
+    before = api.get("/metrics/extraction-quality", headers=reviewer).json()["groups"]
+    refused = _put(api, doc, reviewer, validate=True)
+    assert refused.status_code == 422 and "No value was read" in refused.json()["detail"]["blockers"][0]["reason"]
+    assert _put(api, doc, reviewer, [{"field_id": field["id"], "new_value": "11.5"}], validate=True).status_code == 200
+    after = api.get("/metrics/extraction-quality", headers=reviewer).json()["groups"]
+    assert sum(g["missed_fields"] for g in after) - sum(g["missed_fields"] for g in before) == 1
+    _approve(api, doc, admin)
+    record = api.get(f"/documents/{doc['id']}/export?format=json", headers=reviewer).json()["record"]
+    assert len(record["labs"]) == labs and record["labs"][0]["value"]["value"] == "11.5"
+
+
+def test_a_reviewer_can_confirm_there_is_no_value(api, reviewer, doc):  # noqa: F811
+    field = _lose_a_value(doc)
+    r = _put(api, doc, reviewer, [{"field_id": field["id"], "new_value": None, "confirmed": True}], validate=True)
+    assert r.status_code == 200 and r.json()["status"] == "validated"
+
+
+def test_a_blank_does_not_count_as_a_value(api, reviewer, doc):  # noqa: F811
+    field = _lose_a_value(doc)
+    for blank in (" ", ""):
+        assert _put(api, doc, reviewer, [{"field_id": field["id"], "new_value": blank}], validate=True).status_code == 422
+
+
+def test_a_value_typed_into_the_wrong_row_can_be_taken_out(api, reviewer, doc):  # noqa: F811
+    field = _lose_a_value(doc)
+    _put(api, doc, reviewer, [{"field_id": field["id"], "new_value": "11.5"}])
+    cleared = {"field_id": field["id"], "new_value": None}
+    assert _put(api, doc, reviewer, [cleared], validate=True).status_code == 422
+    r = _put(api, doc, reviewer, [{**cleared, "confirmed": True}], validate=True)
+    assert r.status_code == 200
+    saved = next(f for f in r.json()["fields"] if f["id"] == field["id"])
+    assert (saved["corrected_value"], saved["is_corrected"]) == (None, False)
+
+
 def test_missing_patient_detail_can_be_added_once(api, reviewer, doc):  # noqa: F811
     present = next(f for f in doc["fields"] if f["json_path"].startswith("demographics."))
     name = present["json_path"].split(".")[1]

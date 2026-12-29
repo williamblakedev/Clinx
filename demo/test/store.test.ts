@@ -20,6 +20,25 @@ test("the hidden instruction's value is blocked", () => {
   assert.ok(!data.documents.hidden.codes.some((c) => c.evidence.name === data.hidden_note.dropped));
 });
 
+test("a lost value is typed into its own row, or confirmed as missing", () => {
+  const changed = structuredClone(data);
+  const field = changed.documents.scan.fields.find((f) => f.json_path === "labs[0].value")!;
+  Object.assign(field, { value: null, corrected_value: null, correction_required: true, issues: ["No value was read for this test"] });
+  const others = changed.documents.scan.fields.filter((f) => f.correction_required && f !== field)
+    .map((f) => ({ field_id: f.id, new_value: f.corrected_value, confirmed: true }));
+  const store = createStore(changed);
+  assert.throws(() => store.correct("scan", others, true), Blocked);
+  assert.throws(() => store.correct("scan", [...others, { field_id: field.id, new_value: " " }], true), Blocked);
+  const wrong = createStore(changed);
+  wrong.correct("scan", [...others, { field_id: field.id, new_value: "7" }], false);
+  assert.throws(() => wrong.correct("scan", [{ field_id: field.id, new_value: null }], true), Blocked);
+  assert.equal(wrong.correct("scan", [{ field_id: field.id, new_value: null, confirmed: true }], true).status, "validated");
+  const doc = store.correct("scan", [...others, { field_id: field.id, new_value: "11.5" }], true);
+  assert.equal(doc.fields.length, changed.documents.scan.fields.length);
+  assert.deepEqual([doc.status, doc.fields.find((f) => f.id === field.id)!.corrected_value], ["validated", "11.5"]);
+  assert.equal(createStore(changed).correct("scan", [...others, { field_id: field.id, new_value: null, confirmed: true }], true).status, "validated");
+});
+
 test("a refused sign-off saves nothing", () => {
   const store = createStore(data);
   const [first, ...rest] = must("hidden");

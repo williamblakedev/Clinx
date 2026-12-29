@@ -610,8 +610,11 @@ def submit_corrections(
             continue
 
         current = field.corrected_value
-        if (corr.new_value or None) == (current or None):
-            if corr.confirmed and (field.review_required or field.correction_required):
+        new_value = corr.new_value if (corr.new_value or "").strip() else None  # spaces alone are not a value
+        same = new_value == (current or None)
+        # Emptying a value the machine never read, and confirming there is none, can come in one request.
+        if corr.confirmed and (same or not (new_value or field.value)):
+            if field.review_required or field.correction_required:
                 field.review_required = False
                 field.correction_required = False
                 audit.record(
@@ -623,7 +626,7 @@ def submit_corrections(
                     actor=actor_name,
                     user_id=ctx.user_id,
                     session_id=ctx.session_id,
-                    after={"value": current},
+                    after={"value": new_value},
                     payload={
                         "json_path": field.json_path,
                         "confidence": field.confidence,
@@ -631,11 +634,12 @@ def submit_corrections(
                     },
                 )
                 confirmed += 1
+        if same:
             continue
 
         old_value = current
-        field.corrected_value = corr.new_value
-        field.is_corrected = corr.new_value != field.value
+        field.corrected_value = new_value
+        field.is_corrected = new_value != field.value
 
         db.add(
             Correction(
@@ -644,7 +648,7 @@ def submit_corrections(
                 field_id=field.id,
                 json_path=field.json_path,
                 old_value=old_value,
-                new_value=corr.new_value,
+                new_value=new_value,
                 corrected_by=actor_name,
             )
         )
@@ -658,7 +662,7 @@ def submit_corrections(
             user_id=ctx.user_id,
             session_id=ctx.session_id,
             before={"value": old_value, "machine_value": field.value},
-            after={"value": corr.new_value},
+            after={"value": new_value},
             payload={
                 "json_path": field.json_path,
                 "source_text": field.source_text,

@@ -25,10 +25,10 @@ class FlatField:
 
 
 def _emit(path: str, label: str, fv: FieldValue) -> FlatField | None:
-    has_value = fv.value is not None and fv.value != ""
-    if not has_value:
+    # An empty field is left out, unless a value should be there and a reviewer has to look for it.
+    if not fv.value and "no_value" not in fv.issues:
         return None
-    review, correction = field_routing_flags(fv.confidence, has_value)
+    review, correction = field_routing_flags(fv.confidence, True)
     return FlatField(
         json_path=path,
         label=label,

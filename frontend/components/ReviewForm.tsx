@@ -41,8 +41,9 @@ function titleOf(f: FieldOut, fields: FieldOut[]): string {
   return text ? `${text} · ${COLUMN[column] ?? column.replace(/_/g, " ")}` : f.label;
 }
 
-function hasValue(f: FieldOut): boolean {
-  return !!(f.value && f.value.trim());
+/** The machine read a value, or says that one is missing. */
+function canCheck(f: FieldOut): boolean {
+  return !!f.value?.trim() || (!f.is_manual && f.issues.length > 0);
 }
 
 export function ReviewForm({
@@ -93,7 +94,15 @@ export function ReviewForm({
     handleSubmit,
     formState: { isDirty, dirtyFields },
     reset,
+    watch,
   } = useForm<FormValues>({ values: defaults });
+
+  // A value the machine never read is settled by typing one. Emptied again, it goes back to waiting.
+  const unread = doc.fields.filter((f) => !f.value && canCheck(f)).map((f) => f.id);
+  const typed = watch(unread);
+  const emptyIds = unread.filter((_, i) => !typed[i]?.trim()).join();
+  const isEmpty = useCallback((f: FieldOut) => emptyIds.split(",").includes(f.id), [emptyIds]);
+  const isSettled = useCallback((f: FieldOut) => f.is_corrected && !isEmpty(f), [isEmpty]);
 
   const mutation = useMutation({
     mutationFn: ({
@@ -128,22 +137,22 @@ export function ReviewForm({
       sortedFields.filter(
         (f) =>
           (f.review_required || f.correction_required) &&
-          !f.is_corrected &&
+          !isSettled(f) &&
           !confirmedIds.has(f.id) &&
-          hasValue(f)
+          canCheck(f)
       ),
-    [sortedFields, confirmedIds]
+    [sortedFields, confirmedIds, isSettled]
   );
 
   const reviewCount = sortedFields.filter(
-    (f) => f.review_required && hasValue(f)
+    (f) => f.review_required && canCheck(f)
   ).length;
   const correctionCount = sortedFields.filter(
     (f) =>
       f.correction_required &&
-      !f.is_corrected &&
+      !isSettled(f) &&
       !confirmedIds.has(f.id) &&
-      hasValue(f)
+      canCheck(f)
   ).length;
 
   const grouped = useMemo(() => {
@@ -176,10 +185,10 @@ export function ReviewForm({
       const unreviewed = doc.fields.filter(
         (f) =>
           f.correction_required &&
-          !f.is_corrected &&
-          hasValue(f) &&
+          !isSettled(f) &&
+          canCheck(f) &&
           !confirmedIds.has(f.id) &&
-          !dirtyFields[f.id]
+          (!dirtyFields[f.id] || isEmpty(f))
       );
       if (unreviewed.length > 0) {
         setBlockerIds(new Set(unreviewed.map((f) => f.id)));
@@ -221,7 +230,7 @@ export function ReviewForm({
   };
 
   const canConfirm = (f: FieldOut) =>
-    canWrite && (f.review_required || f.correction_required) && !f.is_corrected && !dirtyFields[f.id] && hasValue(f);
+    canWrite && (f.review_required || f.correction_required) && !isSettled(f) && (!dirtyFields[f.id] || isEmpty(f)) && canCheck(f);
 
   const onKey = (e: KeyboardEvent) => {
     if (e.defaultPrevented || e.repeat || mutation.isPending) return;
@@ -357,12 +366,12 @@ export function ReviewForm({
             </legend>
             <div className="mt-3 border-b border-rule">
               {fields.map((f) => {
-                const flagged = !f.is_manual && needsReview(f.confidence, hasValue(f));
+                const flagged = !f.is_manual && needsReview(f.confidence, canCheck(f));
                 const mustCorrect =
                   f.correction_required &&
-                  !f.is_corrected &&
+                  !isSettled(f) &&
                   !confirmedIds.has(f.id) &&
-                  hasValue(f);
+                  canCheck(f);
                 const blocked = blockerIds.has(f.id) && !confirmedIds.has(f.id);
                 return (
                   <div
@@ -383,7 +392,7 @@ export function ReviewForm({
                     <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                       <label htmlFor={`value-${f.id}`} className="text-[13px] font-medium text-ink">
                         {titleOf(f, doc.fields)}
-                        {f.is_corrected && !f.is_manual && (
+                        {isSettled(f) && !f.is_manual && (
                           <span className="ml-2 text-ok">
                             corrected
                           </span>
@@ -407,12 +416,12 @@ export function ReviewForm({
                             disabled={mutation.isPending}
                             onClick={() => toggleConfirmed(f.id)}
                             className="link text-[13px]"
-                            title="The extracted value matches the source document"
+                            title={f.value ? "The extracted value matches the source document" : "The source document shows no value for this test"}
                           >
-                            {confirmedIds.has(f.id) ? "Confirmed ✓ (undo)" : "Confirm as correct"}
+                            {confirmedIds.has(f.id) ? "Confirmed ✓ (undo)" : f.value ? "Confirm as correct" : "Confirm there is none"}
                           </button>
                         )}
-                        {!f.is_manual && <ConfidenceBadge confidence={f.confidence} />}
+                        {!f.is_manual && f.value && <ConfidenceBadge confidence={f.confidence} />}
                         {f.source_page && (
                           <button
                             type="button"

@@ -1,7 +1,8 @@
 # Clinx plan
 
-Started 26 December 2026. Phase 1 is built, Phase 2 is built except NZPOCS, Phase 3 is built except the timed reviews,
-which need people, and Phase 4 is this release. Phases 5 and 6 are planned, and Phase 7 is ideas.
+**Closed 30 December 2026: built, not fully tested with people.** Started 26 December 2026. Phases 1 to 6 are built and public,
+except for the NZPOCS codes. The checks that need people haven't been done: see [What's still open](#whats-still-open). Phase 7 is ideas, not
+commitments.
 
 ## In one sentence
 
@@ -398,7 +399,7 @@ were repeated on the deployed service, where the memory limit stopped a 400-mega
 
 With the real model, on fictional reports: all 46 results of a 3-page report were right (82 seconds, $0.14, 13,414 of the 16,000
 tokens a reply can have), and so were all 16 of the sample panel. The poor scan gave 14 of 16. Potassium 5.7 was read as 57 and flagged. The
-neutrophils value was lost, and nothing said so: a test without a result is now flagged on its name. These are a few reports, not a measurement. The 20
+neutrophils value was lost, and nothing said so: a test without a result now shows an empty value, to fill in or confirm before sign-off. These are a few reports, not a measurement. The 20
 haven't been repeated with the real model.
 
 **What this can't prove:** a visitor's report has no known answers, so the live page adds nothing to the measured results.
@@ -431,7 +432,17 @@ Each runs only if Phases 1 to 3 show a gap it could close.
 | Reviewers approve without looking | Highlight evidence, plant known errors in tests, measure catches |
 | Scope grows | One document type: lab reports |
 
-## Next step
+## What's still open
 
-Run the timed reviews, ideally with four people, to finish Phase 3. Still open from Phase 2: ask a qualified person to
-check the 68 tests in `backend/benchmarks/nz_uk_tests.json`, and read the NZPOCS terms.
+The plan is closed, but these five things were never done. Most need people or an account, not code:
+
+| Still open | Needs | Until then |
+|---|---|---|
+| Timed reviews (Phase 3) | About four people and `scripts/review_study.py` | Nothing here shows that Clinx saves time |
+| Two or three people using it cold (Phase 4), and saying whether it belongs with williamblake.dev (Phase 5) | Anyone new to both | Nobody knows whether a stranger understands it in two minutes |
+| The 68 names in `backend/benchmarks/nz_uk_tests.json` (Phase 2) | A qualified person | The NZ/UK coding result rests on unchecked answers |
+| NZPOCS codes (Phase 2) | Someone to read Health NZ's terms, then an import | Only LOINC is supported |
+| An API workspace of its own (Phase 6) | The account owner | Uploads share a prepaid key and are limited only by the service's own budget |
+
+Known gaps in the code: a vital sign without a value is dropped without a warning, and so is a lab test without a value whose name looks like
+imaging, such as "Chlamydia (CT) PCR". On typed reports a stray word or dash in the result column can pass as the value.

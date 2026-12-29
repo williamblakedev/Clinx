@@ -219,3 +219,15 @@ def test_a_file_that_is_not_a_pdf_has_no_pages(api, reviewed):
     headers, _ = reviewed
     doc = api.post("/documents", headers=headers, files={"file": ("x.pdf", b"not a pdf", "application/pdf")}).json()
     assert api.get(f"/documents/{doc['id']}/pages/1", headers=headers).status_code == 422
+
+
+def test_the_rest_of_a_row_that_lost_its_value_is_still_checked():
+    """A reviewer completes this row by typing the number, so its misread unit has to be flagged as well."""
+    line = "Potassium | x1049/L | 3.5-5.2 | 01/02/2026"
+    result, text = scan(line, differ=("3.5-5.2",))
+    row = {**lab(None, None, name="Potassium", unit="x1049/L", date=None), "reference_range": fv("3.5-5.2", line), "date": fv("2026-02-01", "01/02/2026")}
+    row["test_name"], row["unit"] = fv("Potassium", line), fv("x1049/L", line)
+    record = ClinicalRecord.model_validate({"labs": [row]})
+    out = check_record(record, text, scanned_pages={1}, scan_check=scan_check(result)).labs[0]
+    assert out.value.issues == ["no_value"] and out.test_name.issues == []
+    assert "scan_unclear" in out.unit.issues and "scan_unclear" in out.reference_range.issues

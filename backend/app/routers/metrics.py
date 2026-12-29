@@ -249,7 +249,7 @@ def extraction_quality(
             select(ExtractionField).where(ExtractionField.extraction_id == ext.id)
         ).all()
         for f in fields:
-            if f.is_manual:
+            if f.is_manual or not f.value:
                 # The model never produced it, so it has no confidence to average. Cleared again = not a miss.
                 b["missed_fields"] += bool(f.corrected_value)
                 continue

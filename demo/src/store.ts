@@ -124,17 +124,17 @@ export function createStore(data: DemoData) {
       for (const c of corrections) {
         const f = fields.find((x) => x.id === c.field_id);
         if (!f) continue;
-        if ((c.new_value || null) === (f.corrected_value || null)) {
-          if (c.confirmed && (f.review_required || f.correction_required)) {
-            f.review_required = f.correction_required = false;
-            events.push(["field.confirmed", { json_path: f.json_path }]);
-            confirmed++;
-          }
-          continue;
+        const value = c.new_value?.trim() ? c.new_value : null;
+        const same = value === (f.corrected_value || null);
+        if (c.confirmed && (same || !(value || f.value)) && (f.review_required || f.correction_required)) {
+          f.review_required = f.correction_required = false;
+          events.push(["field.confirmed", { json_path: f.json_path }]);
+          confirmed++;
         }
-        events.push(["field.corrected", { json_path: f.json_path, old_value: f.corrected_value, new_value: c.new_value }]);
-        f.corrected_value = c.new_value;
-        f.is_corrected = c.new_value !== f.value;
+        if (same) continue;
+        events.push(["field.corrected", { json_path: f.json_path, old_value: f.corrected_value, new_value: value }]);
+        f.corrected_value = value;
+        f.is_corrected = value !== f.value;
         touched.push(f);
       }
       if (validate) {
