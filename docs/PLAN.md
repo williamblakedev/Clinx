@@ -372,9 +372,8 @@ still works by keyboard, all existing checks pass, and someone who knows neither
 
 A visitor uploads a report of up to 3 pages and sees the real pipeline read it live, in the same review screen.
 
-**Built and tested locally with pretend model replies, not deployed.** No report has been read by the real model through this service yet
-(the API account had no credit), the container image has never been built, and its Linux memory limit has never run. The code is `backend/app/live/` and `demo/src/Try.tsx`. The two open boxes need the hosting account and the
-separate API workspace: their code (daily and monthly budget, limit per visitor, bot puzzle, container file) is written.
+**Running on Google Cloud, in a project of its own.** The code is `backend/app/live/` and `demo/src/Try.tsx`. The open box needs an API
+workspace used for nothing else: until then the service shares a prepaid key, and its own daily and monthly budget is the limit.
 
 - [x] One small service with one route: it takes a PDF, PNG or JPEG, runs the existing reading, extraction and checks, and
       returns what the review screen needs. No sign-in, database, queue or lab-code import
@@ -385,7 +384,7 @@ separate API workspace: their code (daily and monthly budget, limit per visitor,
 - [x] "Fictional or fully anonymised reports only", with a box to tick and three sample reports to download and try
 - [ ] Spending stops by itself: a separate API workspace with a monthly limit, a daily limit in the service, a limit per visitor
       and a bot check. When a limit is reached, the page says so and offers the saved reports
-- [ ] The service runs apart from any private system, because it opens files from strangers. The container has no other access and
+- [x] The service runs apart from any private system, because it opens files from strangers. The container has no other access and
       a fixed maximum number of copies
 - [x] The answer shows which model read the report, how long it took and what it cost
 
@@ -394,8 +393,13 @@ damaged, password-protected and hidden-instruction files are all refused or flag
 stops new calls; and a search of the logs after those runs finds no report text.
 
 **So far:** 20 new reports gave the same fields, places and flags through the service as through the pipeline, with the same pretend model
-replies for both. Repeating it with the real model is still to do, starting with a
-report of about 50 results: that settles the time limits and whether a reply that long fits. The refusals, the spending stop and the log search are tests in `tests/test_live.py`.
+replies for both. The refusals, the spending stop and the log search are tests in `tests/test_live.py`. The refusals and the log search
+were repeated on the deployed service, where the memory limit stopped a 400-megapixel picture written into the page itself.
+
+With the real model, on fictional reports: all 46 results of a 3-page report were right (82 seconds, $0.14, 13,414 of the 16,000
+tokens a reply can have), and so were all 16 of the sample panel. The poor scan gave 14 of 16. Potassium 5.7 was read as 57 and flagged. The
+neutrophils value was lost, and nothing said so: a test without a result is now flagged on its name. These are a few reports, not a measurement. The 20
+haven't been repeated with the real model.
 
 **What this can't prove:** a visitor's report has no known answers, so the live page adds nothing to the measured results.
 

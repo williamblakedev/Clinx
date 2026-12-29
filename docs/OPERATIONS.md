@@ -182,7 +182,12 @@ cd ../demo && VITE_LIVE_URL=http://localhost:8080 npm run build   # without VITE
 - Set `LIVE_BUDGET_FILE` to a path on storage that outlives the container. Without it, every restart resets the budget, and hosts that stop idle
   containers restart often. The file holds dollar totals only. Visitor counts always reset. The workspace's own monthly limit is the one that always holds.
 - If Anthropic says the account has no credit, has reached its limit or has a bad key, it closes for 10 minutes and the page says so.
-- Give the container no other access: no cloud permissions, no private network.
+- Give the container no other access: no cloud permissions beyond its key and its budget file, no private network.
+- Turn off the host's own request logs. They record visitors' addresses, which the service never does.
+
+The public demo's copy runs on Google Cloud Run in a project of its own. The key is in Secret Manager, the budget file is on a mounted storage
+bucket, and the service's identity can reach only those two. To release a new version, build `Dockerfile.live` from `main`, tagged with
+the commit, then point the service at that image. Restarting it resets the visitor counts but not the budget.
 
 ## Schema migrations
 

@@ -54,6 +54,7 @@ REVIEW = {
     "scan_no_range": "Read from a scan without a plain number and a reference range to check it against",
     "scan_incomplete": "Part of this row is missing or its unit isn't one we know, so the scan may have been misread",
     "scan_extra_text": "There is other text on this row of the scan: check whether it changes the result",
+    "no_value": "No value was read for this test. If the page shows one, add it as a missed result and clear this row",
     "no_date": "The report has dates, but none was given for this result",
     "unclear_date": "Several dates head this table: check which column the result is in",
     "conflicting_results": "The document gives a different result for this test on the same date",
@@ -1312,6 +1313,12 @@ def _flag_undated(rows: list, check: _Checker) -> list:
             if (r.value.value or "").strip() and not (r.date.value or "").strip() else r for r in rows]
 
 
+def _flag_valueless(labs: list[Lab]) -> list[Lab]:
+    """A test with no result has no value to flag, so its name says that something is missing."""
+    return [x.model_copy(update={"test_name": add_issue(x.test_name, "no_value")})
+            if (x.test_name.value or "").strip() and not (x.value.value or "").strip() else x for x in labs]
+
+
 def _flag_scanned(record: ClinicalRecord, pages: set[int], scan_check=None) -> ClinicalRecord:
     """OCR can misread a page (4.1 read as 41, or a lost "not") and the quote will agree, so a person checks.
 
@@ -1365,6 +1372,6 @@ def check_record(record: ClinicalRecord, full_text: str, *, scanned_pages: set[i
     checked = ClinicalRecord(
         demographics=check.demographics(record.demographics),
         vitals=_flag_undated(_flag_disagreements(vitals, "type", check), check),
-        labs=_flag_undated(_flag_disagreements(labs, "test_name", check), check),
+        labs=_flag_valueless(_flag_undated(_flag_disagreements(labs, "test_name", check), check)),
     )
     return _flag_scanned(checked, scanned_pages, scan_check) if scanned_pages else checked

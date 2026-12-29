@@ -18,6 +18,8 @@ import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
+from app.pipeline.chunk import PAGE_MARKER
+
 MAX_BYTES = 5_000_000
 MAX_PAGES = 3
 MAX_SIDE = 1300  # points: a little over A3
@@ -39,7 +41,7 @@ class Refused(Exception):
 
 def numbers(text: str) -> int:
     """Roughly how many results a report has. Few reports have more results than this counts."""
-    return len(NUMBER.findall(RANGE.sub(" ", text)))
+    return len(NUMBER.findall(RANGE.sub(" ", PAGE_MARKER.sub(" ", text))))
 
 
 def kind_of(data: bytes) -> str:

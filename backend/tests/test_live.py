@@ -182,6 +182,11 @@ def test_counts_results_and_not_their_ranges(row):
     assert reader.numbers("\n".join([row] * 40)) == 40
 
 
+def test_page_markers_are_not_counted_as_results():
+    pages = [f"--- Page {n} ---\n" + "Sodium 140 mmol/L 135-145\n" * 16 for n in (1, 2, 3)]
+    assert reader.numbers("\n".join(pages)) == 48
+
+
 def test_a_slow_file_is_stopped(monkeypatch):
     started = time.perf_counter()
     with pytest.raises(reader.Refused, match="too long"):

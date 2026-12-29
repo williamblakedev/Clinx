@@ -569,6 +569,16 @@ def test_capitalised_rest_of_a_name_on_the_line_below(extract):
     assert out["labs[0].test_name"].issues == ["name_incomplete"]
 
 
+@pytest.mark.parametrize("blank", [None, "", " "])
+def test_a_result_without_a_value_is_flagged_on_its_name(extract, blank):
+    text = "Neutrophils | ALS | | 10^9/L | 2.0-7.5\nSodium | 140 | mmol/L"
+    row = {**lab("1", "Neutrophils | ALS | | 10^9/L", name="Neutrophils", unit="10^9/L", date=None), "value": fv(blank, None)}
+    out = extract(text=f"--- Page 1 ---\n{text}\n", labs=[row, lab("140", "Sodium | 140 | mmol/L", name="Sodium", unit="mmol/L", date=None)])
+    name = out["labs[0].test_name"]
+    assert name.review_required and name.issues == ["no_value"]
+    assert out["labs[1].test_name"].issues == []
+
+
 def test_years_old_contradicts(extract):
     out = extract(text="--- Page 1 ---\nAge: 57\nMrs Smith is 75 years old\n", demographics={"age": fv("57", "Age: 57")})
     assert out["demographics.age"].review_required
