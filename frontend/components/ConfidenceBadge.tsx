@@ -5,15 +5,15 @@ function tier(confidence: number): {
   className: string;
 } {
   if (confidence >= 0.85) {
-    return { label: "High", className: "bg-emerald-100 text-emerald-700" };
+    return { label: "High", className: "text-ink-2" };
   }
   if (confidence >= REVIEW_THRESHOLD) {
-    return { label: "Medium", className: "bg-amber-100 text-amber-700" };
+    return { label: "Medium", className: "text-ink" };
   }
   if (confidence > 0) {
-    return { label: "Low", className: "bg-rose-100 text-rose-700" };
+    return { label: "Low", className: "text-signal" };
   }
-  return { label: "None", className: "bg-slate-100 text-slate-500" };
+  return { label: "None", className: "text-ink-3" };
 }
 
 export function ConfidenceBadge({ confidence }: { confidence: number }) {
@@ -21,7 +21,7 @@ export function ConfidenceBadge({ confidence }: { confidence: number }) {
   const pct = Math.round(confidence * 100);
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${t.className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium tabular-nums ${t.className}`}
       title={`Model confidence: ${pct}%`}
     >
       {t.label}

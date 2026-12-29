@@ -44,31 +44,31 @@ export function AuditTrail({ documentId }: { documentId: string }) {
   });
 
   if (isLoading) {
-    return <p className="text-sm text-slate-500">Loading audit trail…</p>;
+    return <p className="text-sm text-ink-2">Loading audit trail…</p>;
   }
   if (!data || data.length === 0) {
-    return <p className="text-sm text-slate-500">No audit events yet.</p>;
+    return <p className="text-sm text-ink-2">No audit events yet.</p>;
   }
 
   return (
-    <ol className="relative space-y-4 border-l border-slate-200 pl-5">
+    <ol className="relative space-y-4 border-l border-rule pl-5">
       {data.map((entry) => (
         <li key={entry.id} className="relative">
-          <span className="absolute -left-[1.42rem] top-1 h-2.5 w-2.5 rounded-full bg-brand-500 ring-4 ring-white" />
+          <span className="absolute -left-[1.42rem] top-1 h-2.5 w-2.5 rounded-sm bg-ink-3 ring-4 ring-raise" />
           <div className="flex items-baseline justify-between gap-2">
-            <p className="text-sm font-medium text-slate-800">
+            <p className="text-sm font-medium text-ink">
               {LABELS[entry.event_type] ?? entry.event_type}
             </p>
-            <time className="shrink-0 text-xs text-slate-400">
+            <time className="shrink-0 text-xs text-ink-3">
               {new Date(entry.created_at).toLocaleString()}
             </time>
           </div>
           {summarise(entry) && (
-            <p className="mt-0.5 break-words text-xs text-slate-500">
+            <p className="mt-0.5 break-words text-xs text-ink-2">
               {summarise(entry)}
             </p>
           )}
-          <p className="mt-0.5 text-[11px] uppercase tracking-wide text-slate-400">
+          <p className="mt-0.5 text-xs text-ink-3">
             {entry.actor}
           </p>
         </li>

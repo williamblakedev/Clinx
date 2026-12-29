@@ -11,7 +11,7 @@ import { Spot } from "./Spot";
 import type { DemoData } from "./store";
 
 export const REPO = "https://github.com/williamblakedev/Clinx";
-const NAV = [["", "Find the mistake"], ["reports", "Review a report"], ["results", "Results"], ["how", "How it works"]];
+const NAV = [["", "Challenge"], ["reports", "Reports"], ["results", "Results"], ["how", "How it works"]];
 const TITLES: Record<string, string> = { reports: "Review a report", results: "Results", how: "How it works" };
 
 function useRoute(): string[] {
@@ -39,31 +39,28 @@ function App({ data }: { data: DemoData }) {
   if (page === "how") body = <How />;
   return (
     <>
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-          <a href="#/" className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">Cx</span>
-            <span className="text-lg font-semibold tracking-tight">Clinx</span>
-          </a>
-          <nav className="-mx-1 flex flex-wrap gap-x-2 gap-y-1 text-sm text-slate-600 sm:gap-x-4">
-            {NAV.map(([to, label]) => (
-              <a key={to} href={`#/${to}`} aria-current={page === to ? "page" : undefined}
-                className="px-1 py-1 hover:text-slate-900 aria-[current=page]:font-semibold aria-[current=page]:text-slate-900">
-                {label}
-              </a>
-            ))}
-          </nav>
-          <a href={REPO} className="ml-auto hidden text-sm text-slate-600 hover:text-slate-900 sm:block">Source on GitHub</a>
-        </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{body}</main>
-      <footer className="mx-auto max-w-7xl border-t border-slate-200 px-4 py-6 text-xs text-slate-500 sm:px-6">
-        <p>
-          Every patient and report here is fictional. Clinx is a demonstration, not a medical device: don&rsquo;t use it for care. Built by{" "}
-          <a className="underline hover:text-slate-800" href="https://williamblake.dev">William Blake</a>, a software engineer in Auckland, New Zealand.{" "}
-          <a className="underline hover:text-slate-800" href={REPO}>Source code</a> under the AGPL-3.0.
+      <header className="mx-auto flex max-w-[1360px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-4 pt-6 sm:px-8">
+        <p className="flex items-baseline gap-3">
+          <a href="#/" className="heading text-2xl">Clinx</a>
+          <a href="https://williamblake.dev" className="text-sm text-ink-2 hover:text-ink">by William Blake</a>
         </p>
-        <p className="mt-2">{data.code_set.notice}</p>
+        <nav className="flex flex-wrap gap-x-5 text-[0.9375rem] sm:gap-x-7">
+          {NAV.map(([to, label]) => (
+            <a key={to} href={`#/${to}`} aria-current={page === to ? "page" : undefined}
+              className="py-1.5 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-[0.4em]">
+              {label}
+            </a>
+          ))}
+          <a href={REPO} className="hidden py-1.5 text-ink-2 hover:text-ink sm:block">GitHub</a>
+        </nav>
+      </header>
+      <main className="mx-auto max-w-[1360px] px-4 pb-20 pt-12 sm:px-8 sm:pt-16">{body}</main>
+      <footer className="mx-auto max-w-[1360px] px-4 pb-8 text-sm text-ink-3 sm:px-8">
+        <p className="border-t border-rule pt-8">
+          Every patient and report here is fictional. Clinx is a demonstration, not a medical device, so don&rsquo;t use it for care. The{" "}
+          <a className="link" href={REPO}>source code</a> is open under the AGPL-3.0.
+        </p>
+        <p className="mt-3 max-w-[60rem] text-xs">{data.code_set.notice}</p>
       </footer>
     </>
   );
@@ -76,5 +73,5 @@ loadDemo().then(
     start(data);
     root.render(<StrictMode><QueryClientProvider client={client}><App data={data} /></QueryClientProvider></StrictMode>);
   },
-  (e: Error) => root.render(<p className="p-8 text-sm text-rose-700">{e.message}. Reload the page to try again.</p>),
+  (e: Error) => root.render(<p className="p-8 text-stop">{e.message}. Reload the page to try again.</p>),
 );

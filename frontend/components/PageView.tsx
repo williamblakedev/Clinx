@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { PdfViewer } from "./PdfViewer";
 
 const STYLE: Record<SourceBox["kind"], string> = {
-  value: "border-2 border-rose-600 bg-yellow-300/30",
-  quote: "border border-amber-500/70 bg-amber-200/20",
+  value: "border-2 border-signal bg-signal/20",
+  quote: "bg-signal/15",
 };
 
 /** The document page by page, with the place the selected value came from marked on it. */
@@ -81,20 +81,24 @@ export function PageView({
   }, [visibleId, onShown]);
 
   const button =
-    "rounded border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40";
+    "btn-quiet";
 
   return (
-    <div className="flex h-[70vh] flex-col gap-2 lg:h-full">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-        <button type="button" className={button} disabled={page <= 1} onClick={() => onPage(page - 1)}>
-          Previous page
-        </button>
-        <span>
-          Page {page} of {pageCount || 1}
-        </span>
-        <button type="button" className={button} disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
-          Next page
-        </button>
+    <div className="flex h-[40vh] flex-col gap-2 lg:h-full">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-2">
+        {pageCount > 1 && (
+          <>
+            <button type="button" className={button} disabled={page <= 1} onClick={() => onPage(page - 1)}>
+              Previous page
+            </button>
+            <span>
+              Page {page} of {pageCount}
+            </span>
+            <button type="button" className={button} disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
+              Next page
+            </button>
+          </>
+        )}
         <button type="button" className={button} aria-pressed={wide} onClick={() => setWide(!wide)}>
           {wide ? "Fit width" : "Zoom in"}
         </button>
@@ -107,11 +111,11 @@ export function PageView({
           <PdfViewer documentId={documentId} page={page} />
         </div>
       ) : (
-        <div ref={scroller} className="relative min-h-0 flex-1 overflow-auto rounded-xl border border-slate-200 bg-white">
+        <div ref={scroller} className="relative min-h-0 flex-1 overflow-auto bg-[#fff]">
           {image.isError ? (
-            <p className="p-6 text-sm text-rose-700">Could not show this page. Try &ldquo;Open original PDF&rdquo;.</p>
+            <p className="p-6 text-sm text-[#9f1239]">Could not show this page. Try &ldquo;Open original PDF&rdquo;.</p>
           ) : !src || image.isPending ? (
-            <p className="p-6 text-sm text-slate-500">Loading page…</p>
+            <p className="p-6 text-sm text-[#57534e]">Loading page…</p>
           ) : (
             <div className={`relative ${wide ? "w-[170%]" : "w-full"}`}>
               {/* A signed-in request made this picture, so next/image can't fetch it. */}
@@ -144,7 +148,7 @@ export function PageView({
         </div>
       )}
       {field && field.boxes.length === 0 && !field.is_manual && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+        <p className="rounded-sm border border-signal/40 bg-signal/10 px-3 py-2 text-xs text-signal-hot">
           The exact place isn&rsquo;t known for {field.label}.
           {field.source_text ? <> Look for &ldquo;{field.source_text}&rdquo;.</> : null}
         </p>

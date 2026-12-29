@@ -27,6 +27,20 @@ function currentValue(f: FieldOut): string {
   return (f.is_corrected ? f.corrected_value : f.corrected_value ?? f.value) ?? "";
 }
 
+const COLUMN: Record<string, string> = {
+  test_name: "test name",
+  reference_range: "reference range",
+};
+
+/** "Urea · value" says more than "Lab 10 - Value". Falls back to the label when a row has no name. */
+function titleOf(f: FieldOut, fields: FieldOut[]): string {
+  const [, row, column] = /^((?:labs|vitals)\[\d+\])\.(\w+)$/.exec(f.json_path) ?? [];
+  if (!row) return f.label;
+  const name = fields.find((x) => x.json_path === `${row}.test_name` || x.json_path === `${row}.name`);
+  const text = name && currentValue(name).trim();
+  return text ? `${text} · ${COLUMN[column] ?? column.replace(/_/g, " ")}` : f.label;
+}
+
 function hasValue(f: FieldOut): boolean {
   return !!(f.value && f.value.trim());
 }
@@ -257,7 +271,7 @@ export function ReviewForm({
   }, []);
 
   const warnings = doc.warnings.length > 0 && (
-    <ul role="alert" className="space-y-1 rounded-lg border border-rose-300 bg-rose-50 px-4 py-2 text-sm text-rose-800">
+    <ul role="alert" className="space-y-1 rounded-sm border border-stop/50 bg-stop/10 px-4 py-2 text-sm text-stop">
       {doc.warnings.map((w) => (
         <li key={w}>{w}</li>
       ))}
@@ -285,7 +299,7 @@ export function ReviewForm({
     return (
       <div className="space-y-5">
         {warnings}
-        <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">
+        <p className="rounded-sm border border-rule bg-raise px-4 py-6 text-sm text-ink-2">
           No structured fields were extracted from this document.
         </p>
         {addRowForm}
@@ -296,59 +310,50 @@ export function ReviewForm({
   return (
     <div className="space-y-5">
       {warnings}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-800">
-        <span>
-          {reviewCount > 0
-            ? `${reviewCount} field(s) need review · ${correctionCount} must be corrected or confirmed before validation`
-            : "No value is flagged for review"}
-        </span>
-        <div className="flex items-center gap-2 text-xs text-amber-700">
-          {doc.document_type && (
-            <span className="rounded bg-white/60 px-1.5 py-0.5">{doc.document_type}</span>
-          )}
-          <span>
-            {doc.extraction_method} · {doc.prompt_version ?? "—"}
-          </span>
-        </div>
+      <div>
+        <h2 className="heading text-2xl">
+          {reviewCount > 0 ? `${reviewCount} ${reviewCount === 1 ? "value" : "values"} to check` : "No values to check"}
+        </h2>
+        {correctionCount > 0 && (
+          <p className="mt-1 text-sm text-ink-2">
+            {correctionCount} must be corrected or confirmed before you can validate.
+          </p>
+        )}
       </div>
 
       {canWrite && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-2">
           <button
             type="button"
             onClick={() => step(1)}
             disabled={lowConfidenceQueue.length === 0}
-            className="font-medium text-rose-700 hover:underline disabled:text-slate-400 disabled:no-underline"
+            className="btn"
           >
             {lowConfidenceQueue.length > 0 ? `Next to check (${lowConfidenceQueue.length} left)` : "Nothing left to check"}
           </button>
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
+          <span className="hidden flex-wrap gap-x-3 gap-y-1 lg:flex">
             {[["N", "next"], ["P", "previous"], ["C", "confirm"], ["E", "edit"], ["Esc", "stop editing"], ["S", "save draft"], ["Ctrl/⌘ Enter", "save and validate"]].map(([key, does]) => (
               <span key={key} className="whitespace-nowrap">
-                <kbd className="rounded border border-slate-300 bg-slate-50 px-1 font-mono text-[10px]">{key}</kbd> {does}
+                <kbd className="rounded-sm border border-rule-strong px-1 font-mono text-xs">{key}</kbd> {does}
               </span>
             ))}
           </span>
         </div>
       )}
 
-      {addRowForm}
-
-      {labCodes}
-
-      <form className="space-y-5">
+      <form className="space-y-8">
         {grouped.map(([group, fields]) => (
           <fieldset
             key={group}
-            className="rounded-xl border border-slate-200 bg-white p-4"
+            className="min-w-0"
           >
-            <legend className="px-1 text-sm font-semibold text-slate-700">
+            <legend className="heading text-lg">
               {group}
-              <span className="ml-2 text-xs font-normal text-slate-400">
-                sorted by confidence ↑
+              <span className="ml-3 font-sans text-sm font-normal tracking-normal text-ink-3">
+                least certain first
               </span>
             </legend>
-            <div className="mt-2 space-y-3">
+            <div className="mt-3 border-b border-rule">
               {fields.map((f) => {
                 const flagged = !f.is_manual && needsReview(f.confidence, hasValue(f));
                 const mustCorrect =
@@ -369,31 +374,25 @@ export function ReviewForm({
                       // Clicking or tabbing into a value shows its source too.
                       if (e.target !== e.currentTarget && f.id !== currentId) goTo(f, false);
                     }}
-                    className={`rounded-lg border p-3 focus:outline-none ${
-                      f.id === currentId ? "shadow-md ring-2 ring-brand-500 " : ""
-                    }${
-                      blocked || mustCorrect
-                        ? "border-rose-400 bg-rose-50/60"
-                        : flagged
-                          ? "border-amber-200 bg-amber-50/40"
-                          : "border-slate-100"
-                    }`}
+                    className={`relative border-t border-rule px-3 py-2.5 focus:outline-none ${
+                      f.id === currentId ? "z-[1] shadow-[inset_0_0_0_2px_#ece6da] " : ""
+                    }${blocked || mustCorrect ? "bg-stop/10" : flagged ? "bg-signal/[0.08]" : ""}`}
                   >
-                    <div className="mb-1 flex items-center justify-between gap-2">
-                      <label className="text-xs font-medium text-slate-600">
-                        {f.label}
+                    <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <label htmlFor={`value-${f.id}`} className="text-[13px] font-medium text-ink">
+                        {titleOf(f, doc.fields)}
                         {f.is_corrected && !f.is_manual && (
-                          <span className="ml-2 rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold text-brand-700">
+                          <span className="ml-2 text-ok">
                             corrected
                           </span>
                         )}
                         {f.is_manual && (
-                          <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                          <span className="ml-2 text-ink-2">
                             added by reviewer
                           </span>
                         )}
                         {mustCorrect && (
-                          <span className="ml-2 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">
+                          <span className="ml-2 text-stop">
                             correct or confirm
                           </span>
                         )}
@@ -405,7 +404,7 @@ export function ReviewForm({
                             aria-pressed={confirmedIds.has(f.id)}
                             disabled={mutation.isPending}
                             onClick={() => toggleConfirmed(f.id)}
-                            className="text-[11px] font-medium text-brand-600 hover:underline"
+                            className="link text-[13px]"
                             title="The extracted value matches the source document"
                           >
                             {confirmedIds.has(f.id) ? "Confirmed ✓ (undo)" : "Confirm as correct"}
@@ -416,7 +415,7 @@ export function ReviewForm({
                           <button
                             type="button"
                             onClick={() => goTo(f)}
-                            className="text-[11px] font-medium text-brand-600 hover:underline"
+                            className="link text-[13px]"
                             title="Show where this came from"
                           >
                             p.{f.source_page}
@@ -426,32 +425,33 @@ export function ReviewForm({
                     </div>
                     <input
                       {...register(f.id)}
+                      id={`value-${f.id}`}
                       placeholder="—"
                       disabled={!canWrite || mutation.isPending}
-                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 disabled:bg-slate-50 disabled:text-slate-500"
+                      className="input"
                     />
                     {f.source_text && (
-                      <p className="mt-1.5 rounded bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-600">
-                        source: &ldquo;{f.source_text}&rdquo;
+                      <p title={f.source_text} className="mt-1.5 truncate font-mono text-xs text-ink-3">
+                        &ldquo;{f.source_text}&rdquo;
                       </p>
                     )}
                     {f.issues.length > 0 && (
-                      <p className={`mt-1 text-[11px] font-medium ${mustCorrect ? "text-rose-600" : "text-amber-700"}`}>
+                      <p className={`mt-1 text-xs font-medium ${mustCorrect ? "text-stop" : "text-signal-hot"}`}>
                         {f.issues.join(". ")}
                       </p>
                     )}
                     {f.decision.skips_review && f.decision.reads_agree && (
-                      <p className="mt-1 text-[11px] text-slate-500">
+                      <p className="mt-1 text-xs text-ink-2">
                         Read from a scan: two readings agree ({f.decision.ocr_confidence}% sure) and the decimals match the range
                       </p>
                     )}
                     {f.is_corrected && !f.is_manual && f.value !== currentValue(f) && (
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-xs text-ink-3">
                         machine value: {f.value ?? "∅"}
                       </p>
                     )}
                     {blocked && (
-                      <p className="mt-1 text-[11px] font-medium text-rose-600">
+                      <p className="mt-1 text-xs font-medium text-stop">
                         Correct or confirm this field before validating
                       </p>
                     )}
@@ -462,20 +462,20 @@ export function ReviewForm({
           </fieldset>
         ))}
 
-        <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/90 px-4 py-3 backdrop-blur">
-          <span className="text-xs text-slate-500">
+        <div className="sticky bottom-0 z-[2] flex flex-wrap items-center justify-between gap-3 border-t border-rule-strong bg-bg py-3">
+          <span className="text-xs text-ink-2">
             {["validated", "approved", "exported"].includes(doc.status)
               ? "Signed off. Changing a value reopens the document, and it must be validated again."
               : correctionCount > 0
-                ? `${correctionCount} field(s) must be corrected or confirmed before validation.`
-                : "Review extracted values, then validate."}
+                ? `${correctionCount} must be corrected or confirmed first.`
+                : "Check the values, then validate."}
           </span>
           <div className="flex gap-2">
             <button
               type="button"
               disabled={!canWrite || (!isDirty && confirmedIds.size === 0) || mutation.isPending}
               onClick={handleSubmit((v) => onSave(v, false))}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn-quiet"
             >
               Save draft
             </button>
@@ -483,7 +483,7 @@ export function ReviewForm({
               type="button"
               disabled={!canWrite || mutation.isPending}
               onClick={handleSubmit((v) => onSave(v, true))}
-              className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="btn"
             >
               {mutation.isPending ? "Saving…" : "Save & Validate"}
             </button>
@@ -491,16 +491,20 @@ export function ReviewForm({
         </div>
 
         {mutation.isError && !(mutation.error instanceof ValidationError) && (
-          <p className="text-sm text-rose-600">
+          <p className="text-sm text-stop">
             Save failed: {(mutation.error as Error).message}
           </p>
         )}
         {mutation.error instanceof ValidationError && (
-          <p className="text-sm text-rose-600">
+          <p className="text-sm text-stop">
             {mutation.error.message} — press N to go through what is left.
           </p>
         )}
       </form>
+
+      {addRowForm}
+
+      {labCodes}
     </div>
   );
 }

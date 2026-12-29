@@ -45,7 +45,7 @@ export function PdfViewer({
 
   if (error) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center rounded-xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
+      <div className="flex min-h-[70vh] items-center justify-center rounded-sm border border-stop/50 bg-stop/10 p-6 text-sm text-stop">
         Could not load PDF: {error}
       </div>
     );
@@ -53,14 +53,14 @@ export function PdfViewer({
 
   if (!iframeSrc) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center rounded-xl border border-slate-200 bg-white text-sm text-slate-500">
+      <div className="flex min-h-[70vh] items-center justify-center rounded-sm border border-rule bg-raise text-sm text-ink-2">
         Loading PDF…
       </div>
     );
   }
 
   return (
-    <div className="h-full w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div className="h-full w-full overflow-hidden rounded-sm border border-rule bg-raise">
       <iframe
         key={iframeSrc}
         src={iframeSrc}

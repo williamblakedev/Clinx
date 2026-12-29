@@ -1,79 +1,135 @@
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { fileUrl } from "./data";
 import type { DemoData } from "./store";
 
-const BUTTON = "inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700";
+const SWEEP = 1800; // ms for the light to read down the page
+
+/** Part of the scan, enlarged. All numbers are shares of the page. */
+function Crop({ x, y, w, h, ratio, alt }: { x: number; y: number; w: number; h: number; ratio: number; alt: string }) {
+  return (
+    <span role="img" aria-label={alt} className="block w-full bg-[#fff]" style={{
+      aspectRatio: `${w} / ${h * ratio}`,
+      backgroundImage: `url(${fileUrl("scan-1.webp")})`,
+      backgroundSize: `${100 / w}% auto`,
+      backgroundPosition: `${(100 * x) / (1 - w)}% ${(100 * y) / (1 - h)}%`,
+    }} />
+  );
+}
 
 export function Spot({ data }: { data: DemoData }) {
   const { rows, skipped } = data.spot;
   const wrong = rows.find((r) => r.read !== r.printed)!;
+  const box = data.documents.scan.fields.find((f) => f.id === wrong.field_id)!.boxes.find((b) => b.kind === "value")!;
   const [tried, setTried] = useState<string[]>([]);
   const [gaveUp, setGaveUp] = useState(false);
+  const [ratio, setRatio] = useState(1.414);
   const answer = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const paper = useRef<HTMLDivElement>(null);
+  const mark = useRef<HTMLSpanElement>(null);
+  const [line, setLine] = useState<string | null>(null);
   const found = tried.includes(wrong.name);
   const over = found || gaveUp;
   const last = tried[tried.length - 1];
 
-  const end = () => setTimeout(() => answer.current?.focus(), 0);
-  const pick = (name: string) => {
-    setTried([...tried, name]);
-    if (name === wrong.name) end();
-  };
+  const pick = (name: string) => setTried([...tried, name]);
+  useEffect(() => {
+    if (over) answer.current?.focus({ preventScroll: window.innerWidth >= 1024 });
+  }, [over]);
+
+  // The line runs from the misread row, at the edge of the page, to the answer beside it.
+  useLayoutEffect(() => {
+    if (!over) return;
+    const draw = () => {
+      const [s, m, p, a] = [stage.current, mark.current, paper.current, answer.current].map((e) => e?.getBoundingClientRect());
+      if (!s || !m || !p || !a || a.left < p.right) return setLine(null); // stacked on a phone
+      const y = m.top + m.height / 2 - s.top;
+      const end = a.top + 14 - s.top;
+      const turn = a.left - 28 - s.left;
+      setLine(`M${p.right - s.left} ${y} H${turn} V${end} H${a.left - 8 - s.left}`);
+    };
+    draw();
+    const watch = new ResizeObserver(draw);
+    watch.observe(stage.current!);
+    return () => watch.disconnect();
+  }, [over, ratio]);
 
   return (
     <div>
-      <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">One of these lab results is wrong. Can you find it?</h1>
-      <p className="mt-3 max-w-2xl text-slate-600">
-        Software read {rows.length} numbers off this scan. {rows.length - 1} are right. Compare the list with the page and pick the one that isn&rsquo;t.
+      <h1 className="display max-w-[15ch] text-[clamp(2.5rem,1.5rem+4.2vw,5.25rem)]">One of these lab results is wrong.</h1>
+      <p className="prose-body mt-5 max-w-[38rem]">
+        Software read {rows.length} numbers off this scan and got {rows.length - 1} right. Compare the list with the page, and pick the one that
+        doesn&rsquo;t match.
       </p>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[3fr_2fr]">
-        {/* The printed rows fill the top half of the page. */}
-        <div className="aspect-[1.36] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm lg:sticky lg:top-6 lg:self-start">
-          <img src={fileUrl("scan-1.webp")} alt="A scanned, slightly tilted lab report for a fictional patient" className="w-[112%] max-w-none -translate-x-[5%]" />
+      <div ref={stage} className="relative mt-10 grid gap-x-14 gap-y-6 lg:grid-cols-[3fr_2fr]">
+        {/* The printed rows fill the top half of the page. On a phone it stays in view above the list. */}
+        <div className={`-mx-4 self-start sm:mx-0 ${over ? "" : "sticky top-0 z-10 bg-bg pb-3 lg:top-6 lg:pb-0"}`}>
+          <div ref={paper} className="relative aspect-[1.36] overflow-hidden bg-[#fff]">
+            <div className="relative w-[112%] -translate-x-[5%]">
+              <img src={fileUrl("scan-1.webp")} alt="A scanned, slightly tilted lab report for a fictional patient" className="block w-full"
+                onLoad={(e) => setRatio(e.currentTarget.naturalHeight / e.currentTarget.naturalWidth)} />
+              {over && (
+                <>
+                  <span className="absolute right-0 bg-signal/15" style={{ left: `calc(${box.x0 * 100}% - 5px)`, top: `calc(${box.y0 * 100}% - 4px)`, height: `calc(${(box.y1 - box.y0) * 100}% + 8px)` }} />
+                  <span ref={mark} className="absolute border-2 border-signal" style={{
+                    left: `calc(${box.x0 * 100}% - 5px)`, top: `calc(${box.y0 * 100}% - 4px)`,
+                    width: `calc(${(box.x1 - box.x0) * 100}% + 10px)`, height: `calc(${(box.y1 - box.y0) * 100}% + 8px)`,
+                  }} />
+                </>
+              )}
+            </div>
+            <span aria-hidden className="sweep" style={{ animationDuration: `${SWEEP}ms` }} />
+          </div>
         </div>
+        {line && (
+          <svg aria-hidden className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible">
+            <path d={line} pathLength={1} className="lead" />
+          </svg>
+        )}
         <div>
           {over ? (
-            <div ref={answer} tabIndex={-1} className="rounded-xl border border-slate-200 bg-white p-5 outline-none">
-              <h2 className="text-lg font-semibold">{found ? `Yes, it’s ${wrong.name.toLowerCase()}.` : `It was ${wrong.name.toLowerCase()}.`}</h2>
-              <p className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                <span><span className="block text-xs text-slate-500">On the page</span><span className="text-3xl font-semibold tabular-nums">{wrong.printed}</span></span>
-                <span><span className="block text-xs text-slate-500">As it was read</span><span className="text-3xl font-semibold tabular-nums text-rose-700">{wrong.read}</span></span>
-                <span><span className="block text-xs text-slate-500">How sure the software was</span><span className="text-3xl font-semibold tabular-nums">{wrong.certainty}%</span></span>
-              </p>
-              <p className="mt-4 text-sm text-slate-700">
-                The decimal point got lost, and the reading software was {wrong.certainty}% sure of the result. So a high score can&rsquo;t tell you which numbers to trust.
-              </p>
-              <p className="mt-3 text-sm text-slate-700">
-                Clinx reads each scan twice, prepared in two different ways. Here the two readings disagreed, so it asked a person to check.
-              </p>
-              <p className="mt-3 text-sm text-slate-700">
-                That caution has a price: on this poor scan it let only {skipped} of the {rows.length} rows through without a check.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-4">
-                <a className={BUTTON} href="#/reports/scan">Review this scan in Clinx</a>
-                <a className="text-sm font-medium text-brand-700 hover:underline" href="#/results">See how often it&rsquo;s wrong</a>
+            <div ref={answer} tabIndex={-1} className="outline-none">
+              <h2 className="heading text-2xl">{found ? `Yes. ${wrong.name} is ${wrong.printed}, not ${wrong.read}.` : `It was ${wrong.name.toLowerCase()}: ${wrong.printed}, not ${wrong.read}.`}</h2>
+              <div className="mt-6 grid max-w-md grid-cols-2 gap-4">
+                <figure>
+                  <Crop x={box.x0 - 0.012} y={box.y0 - 0.0014} w={box.x1 - box.x0 + 0.024} h={box.y1 - box.y0 + 0.0028} ratio={ratio} alt={`The printed number, enlarged: ${wrong.printed}`} />
+                  <figcaption className="mt-2 text-sm text-ink-2">Printed</figcaption>
+                </figure>
+                <figure className="flex flex-col">
+                  <span className="heading grid flex-1 place-items-center border border-signal text-[clamp(2.5rem,4vw,3.75rem)] leading-none text-signal">{wrong.read}</span>
+                  <figcaption className="mt-2 text-sm text-ink-2">Software, {wrong.certainty}% sure</figcaption>
+                </figure>
+              </div>
+              <div className="prose-body mt-6 space-y-3">
+                <p>A lost decimal point leaves a clean, ordinary number, so the software had no reason to doubt it. A high score can&rsquo;t tell you which values to trust.</p>
+                <p>Clinx reads each scan twice, prepared in two different ways. The two readings disagreed here, so it asked a person to check.</p>
+                <p>That caution has a price. On this poor scan, only {skipped} of the {rows.length} rows got through without a check.</p>
+              </div>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a className="btn" href="#/reports/scan">Correct it in Clinx</a>
+                <a className="link text-sm" href="#/results">See how often it&rsquo;s wrong</a>
               </div>
             </div>
           ) : (
             <>
-              <ul className="overflow-hidden rounded-xl border border-slate-200 bg-white" aria-label="Results as they were read">
-                {rows.map((r) => {
+              <ul className="border-b border-rule" aria-label="Results as they were read">
+                {rows.map((r, i) => {
                   const cleared = tried.includes(r.name);
                   return (
-                    <li key={r.name} className="border-b border-slate-100 last:border-0">
+                    <li key={r.name} className="read-in border-t border-rule" style={{ "--at": `${(SWEEP * (0.4 + (0.55 * i) / rows.length)).toFixed(0)}ms` } as CSSProperties}>
                       <button type="button" disabled={cleared} onClick={() => pick(r.name)}
-                        className="flex w-full items-baseline gap-3 px-4 py-2 text-left text-sm hover:bg-brand-50 disabled:bg-white disabled:text-slate-400">
+                        className="group flex min-h-11 w-full items-baseline gap-3 px-2 py-2.5 text-left hover:bg-field disabled:bg-transparent disabled:text-ink-3 lg:min-h-0 lg:py-[0.42rem]">
                         <span className="flex-1">{r.name}</span>
-                        <span className="font-semibold tabular-nums">{r.read}</span>
-                        <span className="w-24 text-right text-xs tabular-nums text-slate-500">{cleared ? "matches" : r.range}</span>
+                        <span className="text-lg font-semibold tabular-nums leading-none">{r.read}</span>
+                        <span className="w-24 text-right text-sm tabular-nums text-ink-3">{cleared ? "matches" : r.range}</span>
                       </button>
                     </li>
                   );
                 })}
               </ul>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-                <p role="status" className="text-slate-600">{last ? `${last} is right. Try another.` : "The right-hand column is the normal range."}</p>
-                <button type="button" onClick={() => { setGaveUp(true); end(); }} className="font-medium text-brand-700 hover:underline">Show me</button>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+                <p role="status" className="text-ink-2">{last ? `${last} matches the page. Try another.` : "On the right: the normal range."}</p>
+                <button type="button" onClick={() => setGaveUp(true)} className="link">Show me</button>
               </div>
             </>
           )}

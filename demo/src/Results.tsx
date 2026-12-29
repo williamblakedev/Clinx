@@ -17,7 +17,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="mt-12">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-      <div className="mt-3 max-w-3xl space-y-3 text-slate-700">{children}</div>
+      <div className="mt-3 max-w-3xl space-y-3 text-ink">{children}</div>
     </section>
   );
 }
@@ -26,20 +26,20 @@ export function Results() {
   return (
     <div>
       <h1 className="max-w-3xl text-3xl font-semibold tracking-tight">How often is it wrong without telling you?</h1>
-      <p className="mt-3 max-w-3xl text-slate-600">
+      <p className="mt-3 max-w-3xl text-ink-2">
         Accuracy hides the mistakes that matter most: the wrong values nobody was asked to check. So Clinx counts those, next to how much it lets through.
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:max-w-3xl">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-rule bg-raise p-5">
           <p className="text-4xl font-semibold tabular-nums">{rule.wrong} of {n(rule.skipped)}</p>
-          <p className="mt-1 text-sm text-slate-600">rows that skipped review had anything wrong. With 95% confidence, the true rate is under {pc(rule.high, 2)}, if rows are independent.</p>
+          <p className="mt-1 text-sm text-ink-2">rows that skipped review had anything wrong. With 95% confidence, the true rate is under {pc(rule.high, 2)}, if rows are independent.</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-rule bg-raise p-5">
           <p className="text-4xl font-semibold tabular-nums">{pc(rule.skipped / rule.rows)}</p>
-          <p className="mt-1 text-sm text-slate-600">of {n(rule.rows)} rows skipped review. A person had to check the rest.</p>
+          <p className="mt-1 text-sm text-ink-2">of {n(rule.rows)} rows skipped review. A person had to check the rest.</p>
         </div>
       </div>
-      <p className="mt-3 max-w-3xl text-sm text-slate-600">
+      <p className="mt-3 max-w-3xl text-sm text-ink-2">
         From {test.reports} synthetic scans with fonts and damage that weren&rsquo;t used for tuning. <strong className="font-semibold">No real scan has been tested.</strong>{" "}
         The rule was tightened once after this test. On the same scans, the current code lets {n(now.skipped)} rows through ({Math.round((100 * now.skipped) / now.rows)}%), with {now.wrong} wrong. Counting single values, {recheck.fields_not_flagged.wrong} of {n(recheck.fields_not_flagged.fields)} that weren&rsquo;t flagged was wrong, in a row that went to review for another reason. The chart below uses the tighter rule.
       </p>
@@ -77,9 +77,9 @@ export function Results() {
 
       <Section title="Check them yourself">
         <p>
-          The free checks run offline with no API key: <code className="rounded bg-slate-200 px-1.5 py-0.5 text-sm">./scripts/check.sh</code>.
+          The free checks run offline with no API key: <code className="rounded bg-field px-1.5 py-0.5 text-sm">./scripts/check.sh</code>.
           They replay saved model replies, plant errors to prove they get caught, and fail if silent errors go up. The scan test has its own command, because it needs macOS and Tesseract. The{" "}
-          <a className="text-brand-700 underline" href={`${REPO}#results`}>README</a> has the rest.
+          <a className="text-ink underline" href={`${REPO}#results`}>README</a> has the rest.
         </p>
       </Section>
     </div>

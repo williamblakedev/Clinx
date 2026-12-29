@@ -1,8 +1,37 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-body { @apply bg-slate-50 text-slate-900 antialiased; }
-:focus-visible:not([tabindex="-1"]) { outline: 2px solid #2563eb; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+
+/* The light that reads the page, then ties the answer to the place it came from. */
+.sweep {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  transform: translateY(-100%);
+  background: linear-gradient(to top, #ff7a2e 0, #ff7a2e 2px, rgba(255, 122, 46, 0.28) 2px, transparent 22%);
+  animation: sweep 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1 both;
+}
+@keyframes sweep {
+  from { transform: translateY(-100%); }
+  92% { opacity: 1; }
+  to { transform: translateY(0); opacity: 0; }
+}
+.read-in { animation: read-in 0.35s ease-out var(--at) 1 both; }
+@keyframes read-in { from { opacity: 0; transform: translateX(-10px); } }
+.lead {
+  fill: none;
+  stroke: #ff7a2e;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 122, 46, 0.7));
+  animation: lead 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1 both;
+}
+@keyframes lead { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sweep { display: none; } }

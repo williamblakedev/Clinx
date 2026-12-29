@@ -36,12 +36,12 @@ export function Curve({ rules, reports }: { rules: Record<string, Rule>; reports
   };
 
   return (
-    <figure className="mt-6 max-w-3xl rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+    <figure className="mt-6 max-w-3xl rounded-xl border border-rule bg-raise p-4 sm:p-5">
       <figcaption>
         <p className="font-semibold">Stricter checks let fewer wrong rows through</p>
-        <p className="text-sm text-slate-600">Share of rows that skipped review and were wrong, by how many skipped. {reports} synthetic scans used for tuning.</p>
+        <p className="text-sm text-ink-2">Share of rows that skipped review and were wrong, by how many skipped. {reports} synthetic scans used for tuning.</p>
       </figcaption>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-700">
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink">
         {SERIES.map((s) => (
           <li key={s.key} className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: s.colour }} />{s.name}</li>
         ))}
@@ -71,7 +71,7 @@ export function Curve({ rules, reports }: { rules: Record<string, Rule>; reports
             ))}
           </svg>
           {shown && (
-            <div className="pointer-events-none absolute z-10 w-52 rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-700 shadow-md"
+            <div className="pointer-events-none absolute z-10 w-52 rounded-lg border border-rule bg-raise p-2 text-xs text-ink shadow-md"
               style={{ left: `${Math.min((x(shown.point.cover) / W) * 100, 70)}%`, top: `${Math.max((y(shown.point.rate) / H) * 100 - 34, 0)}%` }}>
               <p className="font-semibold">{shown.name}</p>
               <p>Score of {shown.point.cut} or more</p>
@@ -81,13 +81,13 @@ export function Curve({ rules, reports }: { rules: Record<string, Rule>; reports
         </div>
       </div>
       <details className="mt-2 text-sm">
-        <summary className="cursor-pointer font-medium text-brand-700">Show the numbers</summary>
+        <summary className="cursor-pointer font-medium text-ink">Show the numbers</summary>
         <div className="overflow-x-auto">
           <table className="mt-2 w-full min-w-[460px] text-left tabular-nums">
-            <thead className="text-xs text-slate-500"><tr><th className="py-1 pr-3 font-medium">Score at least</th>{SERIES.map((s) => <th key={s.key} className="py-1 pr-3 font-medium">{s.name}</th>)}</tr></thead>
+            <thead className="text-xs text-ink-2"><tr><th className="py-1 pr-3 font-medium">Score at least</th>{SERIES.map((s) => <th key={s.key} className="py-1 pr-3 font-medium">{s.name}</th>)}</tr></thead>
             <tbody>
               {CUTS.map((cut, i) => (
-                <tr key={cut} className={`border-t border-slate-100 ${cut === 80 ? "font-semibold" : ""}`}>
+                <tr key={cut} className={`border-t border-rule ${cut === 80 ? "font-semibold" : ""}`}>
                   <td className="py-1 pr-3">{cut}{cut === 80 && " (used)"}</td>
                   {lines.map((l) => <td key={l.key} className="py-1 pr-3">{l.points[i].skipped} skipped, {l.points[i].wrong} wrong</td>)}
                 </tr>

@@ -8,39 +8,39 @@ const STEPS: [string, string, string][] = [
   ["Ask a person", "Person", "Anything doubtful goes to a reviewer, with the place marked on the page. Approving a report takes a second person: nobody can approve their own review."],
   ["Export", "Code", "Approved data leaves as JSON, CSV or FHIR. Every change is in a log that shows if anyone has altered it."],
 ];
-const WHO: Record<string, string> = { Code: "bg-slate-200 text-slate-800", Person: "bg-emerald-100 text-emerald-900" };
+const WHO: Record<string, string> = { Code: "bg-field text-ink", Person: "bg-emerald-100 text-emerald-900" };
 
 export function How() {
   return (
     <div className="max-w-3xl">
       <h1 className="text-3xl font-semibold tracking-tight">The model reads. Code checks. A person decides.</h1>
-      <p className="mt-3 text-slate-600">Clinx never relies on an AI model&rsquo;s own confidence. Its checks can lower the trust in a value, and only a person can raise it.</p>
-      <ol className="mt-8 border-l-2 border-slate-300">
+      <p className="mt-3 text-ink-2">Clinx never relies on an AI model&rsquo;s own confidence. Its checks can lower the trust in a value, and only a person can raise it.</p>
+      <ol className="mt-8 border-l-2 border-rule">
         {STEPS.map(([title, who, text]) => (
           <li key={title} className="relative pb-7 pl-7 last:pb-0">
-            <span aria-hidden className="absolute -left-[7px] top-2 h-3 w-3 rounded-full border-2 border-slate-50 bg-brand-600" />
+            <span aria-hidden className="absolute -left-[7px] top-2 h-3 w-3 rounded-full border-2 border-rule bg-signal" />
             <h2 className="flex flex-wrap items-center gap-2 font-semibold">{title}
-              <span className={`rounded px-2 py-0.5 text-xs font-medium ${WHO[who] ?? "bg-brand-50 text-brand-700"}`}>{who}</span>
+              <span className={`rounded px-2 py-0.5 text-xs font-medium ${WHO[who] ?? "bg-field text-ink"}`}>{who}</span>
             </h2>
-            <p className="mt-1 text-slate-700">{text}</p>
+            <p className="mt-1 text-ink">{text}</p>
           </li>
         ))}
       </ol>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">AI assistants can suggest, not approve</h2>
-      <p className="mt-3 text-slate-700">
+      <p className="mt-3 text-ink">
         Clinx has an MCP server, so an assistant such as Claude can work with it. It has four tools: search codes, list what&rsquo;s waiting, explain a code, and suggest one.
       </p>
-      <p className="mt-3 text-slate-700">
+      <p className="mt-3 text-ink">
         There&rsquo;s no approve tool, but the real limit is on the server. The assistant&rsquo;s login is refused everywhere else, and it never sees patient details, file names or result values.
         A test tries that login on every other route and expects a refusal.
       </p>
 
       <h2 className="mt-12 text-xl font-semibold tracking-tight">What it runs on</h2>
-      <p className="mt-3 text-slate-700">
+      <p className="mt-3 text-ink">
         Python with FastAPI and Celery, PostgreSQL with pgvector, Next.js, Tesseract and the Claude API. This demo is only the review screens and saved results, so nothing you do here is sent anywhere.
       </p>
-      <p className="mt-3"><a className="font-medium text-brand-700 underline" href={REPO}>Read the code on GitHub</a></p>
+      <p className="mt-3"><a className="font-medium text-ink underline" href={REPO}>Read the code on GitHub</a></p>
     </div>
   );
 }

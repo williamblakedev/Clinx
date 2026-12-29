@@ -12,7 +12,7 @@ const DEMOGRAPHICS: Record<string, string> = {
   date_of_birth: "Date of Birth",
 };
 const INPUT =
-  "w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500";
+  "input";
 
 type Column = "name" | "value" | "unit" | "reference_range" | "date" | "source_page";
 const LABELS: Record<Column, string> = {
@@ -73,7 +73,7 @@ export function AddRowForm({ doc, disabledReason }: { doc: DocumentDetail; disab
         disabled={!!disabledReason}
         title={disabledReason}
         onClick={() => setOpen(true)}
-        className="w-full rounded-lg border border-dashed border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn-quiet w-full"
       >
         {disabledReason ?? "Add a missed result"}
       </button>
@@ -81,10 +81,10 @@ export function AddRowForm({ doc, disabledReason }: { doc: DocumentDetail; disab
   }
 
   return (
-    <fieldset className="rounded-xl border border-slate-200 bg-white p-4">
-      <legend className="px-1 text-sm font-semibold text-slate-700">Add a missed result</legend>
+    <fieldset className="rounded-sm border border-rule bg-raise p-4">
+      <legend className="px-1 text-sm font-semibold text-ink">Add a missed result</legend>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <label className="text-xs font-medium text-slate-600">
+        <label className="text-xs font-medium text-ink-2">
           Kind
           <select
             value={kind}
@@ -97,7 +97,7 @@ export function AddRowForm({ doc, disabledReason }: { doc: DocumentDetail; disab
           </select>
         </label>
         {kind === "demographic" && (
-          <label className="text-xs font-medium text-slate-600">
+          <label className="text-xs font-medium text-ink-2">
             Detail
             <select
               value={demographic || missing[0]}
@@ -113,7 +113,7 @@ export function AddRowForm({ doc, disabledReason }: { doc: DocumentDetail; disab
           </label>
         )}
         {COLUMNS[kind].map((c) => (
-          <label key={c} className="text-xs font-medium text-slate-600">
+          <label key={c} className="text-xs font-medium text-ink-2">
             {LABELS[c]}
             {(c === "name" || c === "value") && " *"}
             <input
@@ -130,12 +130,12 @@ export function AddRowForm({ doc, disabledReason }: { doc: DocumentDetail; disab
       </div>
       <div className="mt-3 flex items-center justify-end gap-2">
         {mutation.isError && (
-          <p className="mr-auto text-xs text-rose-600">{(mutation.error as Error).message}</p>
+          <p className="mr-auto text-xs text-stop">{(mutation.error as Error).message}</p>
         )}
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+          className="btn-quiet"
         >
           Cancel
         </button>
@@ -143,7 +143,7 @@ export function AddRowForm({ doc, disabledReason }: { doc: DocumentDetail; disab
           type="button"
           disabled={!ready}
           onClick={submit}
-          className="rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn"
         >
           {mutation.isPending ? "Adding…" : "Add result"}
         </button>
