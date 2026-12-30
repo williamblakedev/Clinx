@@ -36,6 +36,7 @@ function App({ data }: { data: DemoData }) {
   useEffect(() => {
     document.title = TITLES[page] ? `${TITLES[page]} · Clinx` : "Clinx: lab results you can check";
   }, [page]);
+  const front = page === "try" || (page === "challenge" && !LIVE_URL) || (id?.startsWith("live-") && data.documents[id]);
   let body: ReactNode = LIVE_URL && page !== "challenge" ? <Try /> : <Spot data={data} />;
   if (page === "reports") body = data.documents[id] ? <Report key={id} data={data} id={id} /> : <Reports data={data} />;
   if (page === "results") body = <Results />;
@@ -49,7 +50,7 @@ function App({ data }: { data: DemoData }) {
         </p>
         <nav className="flex flex-wrap gap-x-5 text-[0.9375rem] sm:gap-x-7">
           {NAV.map(([to, label]) => (
-            <a key={to} href={`#/${to}`} aria-current={(id?.startsWith("live-") || page === "try" ? "" : page) === to ? "page" : undefined}
+            <a key={to} href={`#/${to}`} aria-current={(front ? "" : page) === to ? "page" : undefined}
               className="py-1.5 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-[0.4em]">
               {label}
             </a>
