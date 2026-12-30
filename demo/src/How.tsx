@@ -45,7 +45,7 @@ export function How() {
         <div className="prose-body max-w-[42rem] space-y-4">
           <p>
             Python with FastAPI and Celery, PostgreSQL with pgvector, Next.js, Tesseract and the Claude API. {LIVE_URL
-              ? <>The example reports are saved results, so nothing you do with them is sent anywhere. Only <a className="link" href="#/try">your own report</a> is read live.</>
+              ? <>The example reports are saved results, so nothing you do with them is sent anywhere. Only <a className="link" href="#/">your own report</a> is read live.</>
               : "This demo is only the review screens and saved results, so nothing you do here is sent anywhere."}
           </p>
           <p><a className="link" href={REPO}>Read the code on GitHub</a></p>

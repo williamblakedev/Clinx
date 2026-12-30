@@ -13,8 +13,9 @@ import { Try } from "./Try";
 import type { DemoData } from "./store";
 
 export const REPO = "https://github.com/williamblakedev/Clinx";
-const NAV = [["", "Challenge"], ["reports", "Reports"], ...(LIVE_URL ? [["try", "Try yours"]] : []), ["results", "Results"], ["how", "How it works"]];
-const TITLES: Record<string, string> = { try: "Try your own report", reports: "Review a report", results: "Results", how: "How it works" };
+// The upload page comes first. Without the upload service, the challenge takes its place.
+const NAV = [...(LIVE_URL ? [["", "Your report"]] : []), ["reports", "Examples"], ["results", "Results"], ["how", "How it works"], [LIVE_URL ? "challenge" : "", "Challenge"]];
+const TITLES: Record<string, string> = { challenge: "Find the mistake", reports: "Review a report", results: "Results", how: "How it works" };
 
 function useRoute(): string[] {
   const read = () => window.location.hash.replace(/^#\/?/, "").split("/");
@@ -35,9 +36,9 @@ function App({ data }: { data: DemoData }) {
   useEffect(() => {
     document.title = TITLES[page] ? `${TITLES[page]} · Clinx` : "Clinx: lab results you can check";
   }, [page]);
-  let body: ReactNode = <Spot data={data} />;
+  const front = page === "try" || (page === "challenge" && !LIVE_URL) || (id?.startsWith("live-") && data.documents[id]);
+  let body: ReactNode = LIVE_URL && page !== "challenge" ? <Try /> : <Spot data={data} />;
   if (page === "reports") body = data.documents[id] ? <Report key={id} data={data} id={id} /> : <Reports data={data} />;
-  if (page === "try" && LIVE_URL) body = <Try />;
   if (page === "results") body = <Results />;
   if (page === "how") body = <How />;
   return (
@@ -49,7 +50,7 @@ function App({ data }: { data: DemoData }) {
         </p>
         <nav className="flex flex-wrap gap-x-5 text-[0.9375rem] sm:gap-x-7">
           {NAV.map(([to, label]) => (
-            <a key={to} href={`#/${to}`} aria-current={(id?.startsWith("live-") ? "try" : page) === to ? "page" : undefined}
+            <a key={to} href={`#/${to}`} aria-current={(front ? "" : page) === to ? "page" : undefined}
               className="py-1.5 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-[0.4em]">
               {label}
             </a>

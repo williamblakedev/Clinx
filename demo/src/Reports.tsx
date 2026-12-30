@@ -65,7 +65,7 @@ export function Report({ data, id }: { data: DemoData; id: string }) {
   return (
     <div className="space-y-5">
       <div>
-        <a href={live ? "#/try" : "#/reports"} className="link text-sm">{live ? "Try another" : "All reports"}</a>
+        <a href={live ? "#/" : "#/reports"} className="link text-sm">{live ? "Try another" : "All reports"}</a>
         <h1 className="heading mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-3xl">{about.title}<StatusBadge status={doc.status} /></h1>
         <p className="mt-2 hidden text-sm text-ink-2 lg:block">{about.reader}</p>
       </div>

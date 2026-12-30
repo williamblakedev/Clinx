@@ -71,7 +71,7 @@ export function Try() {
     <div>
       <h1 className="display max-w-[16ch] text-[clamp(2.5rem,1.5rem+4.2vw,5.25rem)]">Try your own report</h1>
       <p className="prose-body mt-5 max-w-[40rem]">
-        Upload a lab report of up to 3 pages and about 50 results. Claude reads it live, Clinx checks every value against the page, and you get the same review screen as the examples.
+        Clinx turns a lab report into structured data, shows where every value came from, and marks the ones that might be wrong. Upload up to 3 pages and about 50 results, and Claude reads them live.
       </p>
 
       {status && !status.open ? (
