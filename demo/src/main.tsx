@@ -34,7 +34,7 @@ function useRoute(): string[] {
 function App({ data }: { data: DemoData }) {
   const [page, id] = useRoute();
   useEffect(() => {
-    document.title = TITLES[page] ? `${TITLES[page]} · Clinx` : "Clinx: lab results you can check";
+    document.title = TITLES[page] ? `${TITLES[page]} · Clinx` : "Clinx: lab report data extraction demo | William Blake";
   }, [page]);
   const front = page === "try" || (page === "challenge" && !LIVE_URL) || (id?.startsWith("live-") && data.documents[id]);
   let body: ReactNode = LIVE_URL && page !== "challenge" ? <Try data={data} /> : <Spot data={data} />;
