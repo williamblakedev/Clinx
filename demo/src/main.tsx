@@ -37,18 +37,18 @@ function App({ data }: { data: DemoData }) {
     document.title = TITLES[page] ? `${TITLES[page]} · Clinx` : "Clinx: lab results you can check";
   }, [page]);
   const front = page === "try" || (page === "challenge" && !LIVE_URL) || (id?.startsWith("live-") && data.documents[id]);
-  let body: ReactNode = LIVE_URL && page !== "challenge" ? <Try /> : <Spot data={data} />;
+  let body: ReactNode = LIVE_URL && page !== "challenge" ? <Try data={data} /> : <Spot data={data} />;
   if (page === "reports") body = data.documents[id] ? <Report key={id} data={data} id={id} /> : <Reports data={data} />;
   if (page === "results") body = <Results />;
   if (page === "how") body = <How />;
   return (
     <>
-      <header className="mx-auto flex max-w-[1360px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-4 pt-6 sm:px-8">
+      <header className="mx-auto flex max-w-[85rem] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-4 pt-6 sm:px-8">
         <p className="flex items-baseline gap-3">
           <a href="#/" className="heading text-2xl">Clinx</a>
           <a href="https://williamblake.dev" className="text-sm text-ink-2 hover:text-ink">by William Blake</a>
         </p>
-        <nav className="flex flex-wrap gap-x-5 text-[0.9375rem] sm:gap-x-7">
+        <nav className="flex w-full flex-wrap justify-between gap-x-3 whitespace-nowrap text-[clamp(0.75rem,3.45vw,0.9375rem)] sm:w-auto sm:justify-start sm:gap-x-7">
           {NAV.map(([to, label]) => (
             <a key={to} href={`#/${to}`} aria-current={(front ? "" : page) === to ? "page" : undefined}
               className="py-1.5 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-[0.4em]">
@@ -58,8 +58,8 @@ function App({ data }: { data: DemoData }) {
           <a href={REPO} className="hidden py-1.5 text-ink-2 hover:text-ink sm:block">GitHub</a>
         </nav>
       </header>
-      <main className="mx-auto max-w-[1360px] px-4 pb-20 pt-5 sm:px-8 sm:pt-16">{body}</main>
-      <footer className="mx-auto max-w-[1360px] px-4 pb-8 text-sm text-ink-3 sm:px-8">
+      <main className="mx-auto max-w-[85rem] px-4 pb-20 pt-5 sm:px-8 sm:pt-16">{body}</main>
+      <footer className="mx-auto max-w-[85rem] px-4 pb-8 text-sm text-ink-3 sm:px-8">
         <p className="border-t border-rule pt-8">
           {LIVE_URL ? "Every patient and report in the examples is fictional." : "Every patient and report here is fictional."} Clinx is a demonstration, not a medical device, so don&rsquo;t use it for care. The{" "}
           <a className="link" href={REPO}>source code</a> is open under the AGPL-3.0.

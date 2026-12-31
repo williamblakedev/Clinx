@@ -5,6 +5,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* On a big screen the page grows as williamblake.dev does. 1360 / 85 = 16. */
+html { font-size: max(100%, min(70vw, 125vh) / 85); }
+
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
 
 /* The light that reads the page, then ties the answer to the place it came from. */
@@ -35,3 +38,18 @@
 }
 @keyframes lead { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .sweep { display: none; } }
+
+/* The opening: the light reads the scan, stops on the row it got wrong, then says so. */
+.catch-row {
+  position: absolute;
+  border: 2px solid #ff7a2e;
+  background: rgba(255, 122, 46, 0.16);
+  box-shadow: 0 0 24px rgba(255, 122, 46, 0.55);
+  rotate: 0.95deg;
+  animation: catch-row 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s 1 both;
+}
+.catch-found {
+  padding-top: 1.75rem;
+  animation: read-in 0.6s ease-out 1.8s 1 both;
+}
+@keyframes catch-row { from { opacity: 0; transform: scaleX(0.6); } }

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { addUpload, listUploads } from "./api";
+import { Catch } from "./Catch";
+import type { DemoData } from "./store";
 import { getStatus, Limit, readReport, type Status } from "./live";
 
 const SAMPLES = [["panel", "Lab panel"], ["letter", "Clinic letter"], ["scan", "Poor scan"]];
@@ -27,7 +29,7 @@ async function start(file: File): Promise<string | null> {
   }
 }
 
-export function Try() {
+export function Try({ data }: { data: DemoData }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [fictional, setFictional] = useState(job.since !== null);
   const [dragging, setDragging] = useState(false);
@@ -69,7 +71,9 @@ export function Try() {
 
   return (
     <div>
-      <h1 className="display max-w-[16ch] text-[clamp(2.5rem,1.5rem+4.2vw,5.25rem)]">Try your own report</h1>
+      <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
+      <div>
+      <h1 className="display max-w-[10ch] text-[clamp(2.75rem,1.5rem+4.6vw,5.75rem)]">Try your own report</h1>
       <p className="prose-body mt-5 max-w-[40rem]">
         Clinx turns a lab report into structured data, shows where every value came from, and marks the ones that might be wrong. Upload up to 3 pages and about 50 results, and Claude reads them live.
       </p>
@@ -131,6 +135,10 @@ export function Try() {
           {done.map((r) => <a key={r.id} className="link break-all" href={`#/reports/${r.id}`}>{r.name}</a>)}
         </p>
       )}
+
+      </div>
+      <Catch data={data} />
+      </div>
 
       <section className="mt-20 grid gap-x-12 gap-y-4 border-t border-rule pt-8 lg:grid-cols-[18rem_1fr]">
         <h2 className="heading text-2xl">What happens to your file</h2>
