@@ -1,6 +1,10 @@
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
+
+/* What shows until Archivo arrives: Arial, sized so lines break in the same places and the page doesn't jump. */
+@font-face { font-family: "Archivo Stand-in"; src: local("Arial"), local("ArialMT"); font-weight: 100 599; }
+@font-face { font-family: "Archivo Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 900; size-adjust: 120%; }
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

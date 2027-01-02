@@ -4,7 +4,7 @@
  * The report itself stays black on white paper.
  */
 const wide = (width, weight) => ({
-  fontFamily: "'Archivo Variable', system-ui, sans-serif",
+  fontFamily: "'Archivo Variable', 'Archivo Stand-in', system-ui, sans-serif",
   fontVariationSettings: `"wdth" ${width}`,
   fontWeight: weight,
 });
@@ -23,7 +23,7 @@ module.exports = {
         rule: { DEFAULT: "rgba(236, 230, 218, 0.14)", strong: "rgba(236, 230, 218, 0.34)" },
       },
       fontFamily: {
-        sans: ["'Archivo Variable'", "system-ui", "sans-serif"],
+        sans: ["'Archivo Variable'", "'Archivo Stand-in'", "system-ui", "sans-serif"],
         serif: ["'Newsreader Variable'", "Georgia", "serif"],
         mono: ["'JetBrains Mono Variable'", "ui-monospace", "monospace"],
       },
